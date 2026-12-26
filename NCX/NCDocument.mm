@@ -614,6 +614,31 @@ FULL_LOG {
 }
 
 
+/* -----------------------------------------------------------------------------
+	The Newton this document records has docked again: take up the connection
+	in this window rather than opening another.
+	The device’s persistent store is already attached (by -setDevice:info:), so
+	just refresh the device info and become live again.
+	Args:		inDock
+				inName		Newton’s name
+				info			Newton’s info, received during connection negotiation
+	Return:	--
+----------------------------------------------------------------------------- */
+
+- (void)reconnected:(NCDockProtocolController *)inDock device:(NSString *)inName info:(const NewtonInfo *)info
+{
+	self.dock = inDock;
+	self.isReadOnly = NO;
+	self.errorStatus = noErr;
+	if (self.deviceObj) {
+		self.deviceObj.name = inName;
+		self.deviceObj.info = [NSData dataWithBytes:info length:sizeof(NewtonInfo)];
+		self.deviceObj.tetheredStores = nil;
+	}
+	[self.windowController connected:inDock];
+}
+
+
 #pragma mark Core Data thread safety
 /* -----------------------------------------------------------------------------
 	Create new managed object context for thread.

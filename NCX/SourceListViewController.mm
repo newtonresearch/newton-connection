@@ -83,6 +83,9 @@
 	self.representedObject = document;
 	if (document.deviceObj) {
 		NSTreeNode * tNode, * internalNode = nil;
+		// start afresh: a window reused when its Newton docks again is repopulated
+		[sourceList removeAllObjects];
+		libraryNode = nil;
 		// add to the DEVICE group
 		tNode = [NSTreeNode treeNodeWithRepresentedObject:document.deviceObj];
 		[sourceList addObject:tNode];
@@ -128,6 +131,7 @@
 		if (internalNode) {
 			[sidebarView expandItem:internalNode];
 		}
+		[sidebarView deselectAll:nil];	// so selecting the device always refreshes its view
 		[sidebarView selectRowIndexes:[NSIndexSet indexSetWithIndex:0] byExtendingSelection:NO];
 		[sidebarView setEnabled:YES];
 	}

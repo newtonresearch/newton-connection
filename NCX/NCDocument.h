@@ -102,6 +102,7 @@
 
 // feedback
 - (void)disconnected;
+- (void)reconnected:(NCDockProtocolController *)inDock device:(NSString *)inName info:(const NewtonInfo *)info;
 
 // menus
 - (IBAction)synchronize:(id)sender;

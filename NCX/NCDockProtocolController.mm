@@ -17,6 +17,7 @@
 
 #import "NCDockProtocolController.h"
 #import "NCDocument.h"
+
 #import "NCWindowController.h"
 #import "DockProtocol.h"
 #import "PlugInUtilities.h"
@@ -31,6 +32,8 @@
 #import "Newton1Component.h"
 //#import "SyncComponent.h"
 #import "Utilities.h"
+
+extern NSString * DeviceId(const NewtonInfo * info);	// NCDocument.mm
 
 extern void		InitDrawing(CGContextRef inContext, int inScreenHeight);
 extern void		DrawBits(const char * inBits, unsigned inHeight, unsigned inWidth, unsigned inRowBytes, unsigned inDepth);
@@ -123,6 +126,9 @@ FindStringInArray(NSArray * inArray, NSString * inStr)
 // state
 	BOOL isMerelyChangingEndpointOptions;
 	BOOL isDisconnectRequested;		// we asked to disconnect (window closed, sleep): don’t listen again
+	BOOL isListeningWithoutDocument;	// a session ended: listening on behalf of its window, or a new one
+	NCDocument *__weak lastDocument;	// window of the session that ended; reused if the same Newton docks again
+	NSString * lastDeviceId;			// ...and the id of the Newton it records
 	BOOL isAutoDocking;
 	BOOL isAutoSyncing;
 
@@ -178,7 +184,14 @@ NCDockProtocolController * gNCNub = nil;
 	}
 	if (self.isAvailable) {
 		gNCNub.document = inDocument;
-		[gNCNub.session open];
+		if (gNCNub->isListeningWithoutDocument || gNCNub.isTethered) {
+			// already listening (a session ended and nobody has docked since), or
+			// a Newton has just docked and this new window is to take it up
+			gNCNub->isListeningWithoutDocument = NO;
+			gNCNub->lastDocument = nil;
+		} else {
+			[gNCNub.session open];
+		}
 		return gNCNub;
 	}
 	return nil;
@@ -242,6 +255,9 @@ extern Ref * RSgVarFrame;
 
 		isMerelyChangingEndpointOptions = NO;
 		isDisconnectRequested = NO;
+		isListeningWithoutDocument = NO;
+		lastDocument = nil;
+		lastDeviceId = nil;
 	}
 	return self;
 }
@@ -273,7 +289,25 @@ extern Ref * RSgVarFrame;
 	// update the document
 	_isTethered = YES;
 	dispatch_async(dispatch_get_main_queue(), ^{
-		[self.document setDevice:self.newtonName info:self.newtonInfo];
+		if (self.document == nil) {
+			// we were listening after a session ended: if the same Newton has docked
+			// again take it up in that session’s window, otherwise open a new one
+			NCDocument * doc = lastDocument;
+			isListeningWithoutDocument = NO;
+			lastDocument = nil;
+			if (doc && [lastDeviceId isEqualToString:DeviceId(self.newtonInfo)]) {
+				self.document = doc;
+				[doc reconnected:self device:self.newtonName info:self.newtonInfo];
+				[doc showWindows];
+			} else {
+				NSError * err = nil;
+				// the new document binds to us; since we are tethered it doesn’t listen again
+				[NSDocumentController.sharedDocumentController openUntitledDocumentAndDisplay:YES error:&err];
+				[self.document setDevice:self.newtonName info:self.newtonInfo];
+			}
+		} else {
+			[self.document setDevice:self.newtonName info:self.newtonInfo];
+		}
 
 		if (self.protocolVersion >= kDanteProtocolVersion) {
 			// show stores
@@ -344,6 +378,9 @@ extern Ref * RSgVarFrame;
 	isDisconnectRequested = NO;
 
 	if (self.isTethered) {
+		// remember this session’s window so we can reuse it if the same Newton docks again
+		lastDocument = self.document;
+		lastDeviceId = DeviceId(self.newtonInfo);
 		_isTethered = NO;
 		[NSNotificationCenter.defaultCenter postNotificationName:kDockDidOperationNotification object:self.document userInfo:@{@"operation":[NSNumber numberWithInt:self.operationInProgress],@"error":[NSNumber numberWithInt:kDockErrDisconnected]}];
 		self.operationInProgress = kNoActivity;
@@ -360,14 +397,12 @@ extern Ref * RSgVarFrame;
 	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{
 		if (self.isTethered)
 			return;
-		if (self.document) {
-			// still bound to a connection window: listen again in it
-			[self.session open];
-		} else {
-			// open a new connection window, which binds to the dock and listens
-			NSError * err = nil;
-			[NSDocumentController.sharedDocumentController openUntitledDocumentAndDisplay:YES error:&err];
+		if (self.document == nil) {
+			// the session’s window is now its Newton’s read-only record: listen without a
+			// window, and choose which window takes up the connection when a Newton docks
+			isListeningWithoutDocument = YES;
 		}
+		[self.session open];
 	});
 }
 
