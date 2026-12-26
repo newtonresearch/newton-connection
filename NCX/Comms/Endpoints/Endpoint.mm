@@ -34,6 +34,7 @@
  */
 
 #import "DockEventQueue.h"
+#include <sys/stat.h>
 #import "DockErrors.h"
 #import "Logging.h"
 
@@ -167,8 +168,15 @@ MINIMUM_LOG {
 			[NCDockEventQueue.sharedQueue readEvent:&rData];
 		}
 	} else if (count == 0) {
-		err = kDockErrDisconnected;
-		err = noErr; // FIXME: matt: be relaxed about this. Maybe the next package goes through?
+		// On a socket, end-of-file means the peer closed the connection: nothing more
+		// will arrive, and select() keeps reporting it readable, so carrying on would
+		// spin. Serial reads can return 0 without the Newton having gone, so stay
+		// relaxed about those.
+		struct stat st;
+		if (fstat(self.rfd, &st) == 0 && S_ISSOCK(st.st_mode))
+			err = kDockErrDisconnected;
+		else
+			err = noErr; // FIXME: matt: be relaxed about this. Maybe the next package goes through?
 	} else {
 		err = kDockErrDesktopError;
 	}

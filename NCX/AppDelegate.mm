@@ -195,7 +195,7 @@ NSDateFormatter * gDateFormatter;
 
 - (void)applicationWillSleep {
 	if (gNCNub)
-		[gNCNub disconnect];
+		[gNCNub disconnectAndStopListening];
 }
 
 - (void)applicationWillWake {

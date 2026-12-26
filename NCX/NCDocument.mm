@@ -584,7 +584,7 @@ FULL_LOG {
 	}
 	if (self.dock) {
 		[self.windowController disconnected:self.dock];
-		[self.dock disconnect];
+		[self.dock disconnectAndStopListening];
 		self.dock = nil;
 		[NCDockProtocolController unbind];
 	}

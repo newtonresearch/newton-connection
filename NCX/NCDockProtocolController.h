@@ -55,6 +55,7 @@ enum
 // create session and components; start listening on all channels
 - (void)connected;
 - (void)disconnect;
+- (void)disconnectAndStopListening;
 - (void)disconnected:(NSNotification *)inNotification;
 
 // Progress reporting

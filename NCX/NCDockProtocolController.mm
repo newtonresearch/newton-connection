@@ -122,6 +122,7 @@ FindStringInArray(NSArray * inArray, NSString * inStr)
 
 // state
 	BOOL isMerelyChangingEndpointOptions;
+	BOOL isDisconnectRequested;		// we asked to disconnect (window closed, sleep): don’t listen again
 	BOOL isAutoDocking;
 	BOOL isAutoSyncing;
 
@@ -240,6 +241,7 @@ extern Ref * RSgVarFrame;
 															  object:nil];
 
 		isMerelyChangingEndpointOptions = NO;
+		isDisconnectRequested = NO;
 	}
 	return self;
 }
@@ -310,27 +312,63 @@ extern Ref * RSgVarFrame;
 
 
 /* -----------------------------------------------------------------------------
+	Disconnect from Newton device and stop listening: the connection window is
+	closing or the Mac is going to sleep.
+	Args:		--
+	Return:	--
+----------------------------------------------------------------------------- */
+
+- (void)disconnectAndStopListening {
+	isDisconnectRequested = YES;
+	[self disconnect];
+}
+
+
+/* -----------------------------------------------------------------------------
 	Respond to Newton device disconnection.
 	The session’s -waitForEvent posts this notification when its event queue has
 	no more events (because its endpoint has an error -- like disconnection).
-	Args:		--
+	Unless we asked for the disconnection (window closed, going to sleep) start
+	listening again, so the next Newton can dock without relaunching NCX:
+	a session that ended leaves its document as a read-only record of that
+	Newton, so open a new connection window to listen; a connection attempt
+	that failed before docking keeps listening in the same window.
+	Args:		inNotification
 	Return:	--
 ----------------------------------------------------------------------------- */
 
 - (void)disconnected:(NSNotification *)inNotification {
 	REPflush();
 
+	BOOL wasRequested = isDisconnectRequested;
+	isDisconnectRequested = NO;
+
 	if (self.isTethered) {
 		_isTethered = NO;
 		[NSNotificationCenter.defaultCenter postNotificationName:kDockDidOperationNotification object:self.document userInfo:@{@"operation":[NSNumber numberWithInt:self.operationInProgress],@"error":[NSNumber numberWithInt:kDockErrDisconnected]}];
 		self.operationInProgress = kNoActivity;
-		[self.document disconnected];
+		[self.document disconnected];	// unbinds the document from the dock
 	}
 	if (isMerelyChangingEndpointOptions) {
 		isMerelyChangingEndpointOptions = NO;
-		// we want to listen again after changing serial port (for example)
-		[self.session open];
+		wasRequested = NO;	// we do want to listen again after changing serial port (for example)
 	}
+	if (wasRequested)
+		return;
+
+	// give the old session’s I/O thread a moment to close the serial port before we reopen it
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+		if (self.isTethered)
+			return;
+		if (self.document) {
+			// still bound to a connection window: listen again in it
+			[self.session open];
+		} else {
+			// open a new connection window, which binds to the dock and listens
+			NSError * err = nil;
+			[NSDocumentController.sharedDocumentController openUntitledDocumentAndDisplay:YES error:&err];
+		}
+	});
 }
 
 
