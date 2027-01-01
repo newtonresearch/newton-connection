@@ -87,6 +87,10 @@ const unsigned char kLAPacket[] =
 
 extern BOOL gTraceIO;
 
+#define kResendAfterSecs	 3.0		// a Newton that is busy storing a package can take more than one second to answer
+#define kMaxResends			10			// then leave it to the event loop to time out
+#define kMaxHoldSecs			10.0		// the LA that ends a wait may have been lost: try again after this
+
 int doHandshaking = 0;
 
 static unsigned char ltPacketHeader[sizeof(kLTPacket)];
@@ -219,6 +223,10 @@ FindSerialPorts(io_iterator_t * matchingServices) {
 		isLive = NO;
 		isNegotiating = NO;
 		isACKPending = NO;
+		isHeld = NO;
+		isRefused = NO;
+		isLADue = NO;
+		isResendDue = NO;
 		wSequence = 0;
 		prevSequence = 0;
 		memcpy(ltPacketHeader, kLTPacket, sizeof(kLTPacket));
@@ -377,12 +385,15 @@ MINIMUM_LOG {
 		if ((err = [self unframePacket:inFrameBuf]) == noErr)	// this drains the inFrameBuf, but might not build a whole packet
 			// despatch to packet handler
 			err = [self processPacket: inDataBuf];
+		else if (err == kSerErrCRCError) {
+			// ask for it again, and go on until inFrameBuf is drained:
+			// a byte left in it would damage every frame that follows
+			[self sendAck: NO];
+			err = noErr;
+		}
 	}
 	if (err == kCommsPartialData) {
 		err = noErr;
-	} else if (err == kSerErrCRCError) {
-		err = noErr;
-		[self sendAck: NO];
 	}
 	return err;
 }
@@ -545,6 +556,11 @@ MINIMUM_LOG {
 	// second char is packet type
 	int rPacketType = rPacketBuf.ptr[1];
 
+	// until a Newton asks for a link, anything else is left over from an earlier session:
+	// its LD would end this one before it began
+	if (!isLive && rPacketType != kLRPacketType)
+		return noErr;
+
 	switch (rPacketType)
 	{
 	case kLRPacketType:
@@ -657,18 +673,39 @@ for (int y = 0; y < plen; y += 32)
 	if (isNegotiating)
 	{
 		isNegotiating = NO;
+		isACKPending = isResendDue = NO;
+		isHeld = isRefused = NO;
 		wSequence = 0;
 	}
 	else
 	{
+		// LA: sequence number of the last packet received; credit, ie how many more it can take now
+		BOOL hasCredit = rPacketBuf.ptr[3] != 0;
 MINIMUM_LOG {
 	if (gTraceIO)
-		REPprintf(rPacketBuf.ptr[3] != 0 ? "\n     <-- ACK %d" : "\n     <-- NAK %d", rPacketBuf.ptr[2]);
+		REPprintf(hasCredit ? "\n     <-- ACK %d" : "\n     <-- ACK %d, wait", rPacketBuf.ptr[2]);
 }
-		if (rPacketBuf.ptr[3] == 1)	// ACK
-			isACKPending = NO;
-		else									// NAK => resend same packet
-			[wFrameBuf refill];
+		isHeld = !hasCredit;			// don't send the next packet until it says it can take it
+		heldTime = NSProcessInfo.processInfo.systemUptime;
+		resendCount = 0;				// it's still there
+		if (rPacketBuf.ptr[2] == wSequence)
+		{
+			isACKPending = isResendDue = NO;
+			isRefused = NO;
+		}
+		else if (isACKPending)
+		{
+			// it acknowledges an earlier packet, eg one we sent twice: that says nothing about the last one
+			if (!hasCredit)
+				isRefused = YES;
+			else if (isRefused)
+			{
+				// ready again: send the one it refused
+				isRefused = NO;
+				isResendDue = YES;
+			}
+			// else we resend after a while if need be
+		}
 	}
 }
 
@@ -683,6 +720,8 @@ MINIMUM_LOG {
 
 /* -----------------------------------------------------------------------------
 	Send an ACK packet.
+	Actually, just say that one is due: -writePage: builds it when the packet
+	before it is out of wFrameBuf.
 ----------------------------------------------------------------------------- */
 
 - (void)sendAck:(BOOL)inOK {
@@ -692,7 +731,7 @@ MINIMUM_LOG {
 }
 	laPacketHeader[2] = rSequence;
 	laPacketHeader[3] = inOK;
-	[self sendPacket: laPacketHeader data: NULL length: 0];
+	isLADue = YES;
 }
 
 - (void)sendLD {
@@ -704,12 +743,42 @@ MINIMUM_LOG {
 	Send data from the output buffer.
 	Have to break the data into 256-byte LT packet sized chunks,
 	which are then framed with MNP header/trailer.
+	The event loop calls this at least once a second, so look here whether it's
+	time to resend a packet that has not been acknowledged.
 ----------------------------------------------------------------------------- */
 
 - (void) writePage: (NCBuffer *) inFrameBuf from: (NSMutableData *) inDataBuf
 {
 	unsigned int count;
-	if (wFrameBuf.count == 0 && !isACKPending)
+	NSTimeInterval now = NSProcessInfo.processInfo.systemUptime;
+
+	if (isHeld && now - heldTime > kMaxHoldSecs)
+		isHeld = NO;
+	if (isACKPending && !isResendDue && now - sentTime > kResendAfterSecs && resendCount < kMaxResends)
+	{
+		resendCount++;
+		isResendDue = YES;
+	}
+
+	if (wFrameBuf.count > 0)
+		/* finish sending that first */ ;
+	else if (isLADue)
+	{
+		isLADue = NO;
+		[self sendPacket: laPacketHeader data: NULL length: 0];
+	}
+	else if (isResendDue)
+	{
+MINIMUM_LOG {
+	if (gTraceIO)
+		REPprintf("\nresend %d --> ", wSequence);
+}
+		isResendDue = NO;
+		sentTime = now;
+		[wFrameBuf clear];
+		[wFrameBuf fill:(unsigned int)ltFrame.length from:ltFrame.bytes];
+	}
+	else if (!isACKPending && !isHeld)
 	{
 		count = (unsigned int)inDataBuf.length;
 		if (count > 0)
@@ -722,7 +791,10 @@ MINIMUM_LOG {
 
 			ltPacketHeader[2] = ++wSequence;
 			[self sendPacket: ltPacketHeader data: packetBuf length: count];
+			ltFrame = [NSData dataWithBytes:wFrameBuf.ptr length:wFrameBuf.count];
 			isACKPending = YES;
+			sentTime = now;
+			resendCount = 0;
 		}
 	}
 	if ((count = wFrameBuf.count) > 0)
@@ -770,9 +842,6 @@ MINIMUM_LOG {
 	// write CRC
 	wFrameBuf.nextChar = [wFCS get: 0];
 	wFrameBuf.nextChar = [wFCS get: 1];
-
-	// remember state in case we need to refill on NAK
-	[wFrameBuf mark];
 }
 
 

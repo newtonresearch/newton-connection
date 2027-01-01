@@ -95,6 +95,14 @@
 
 	BOOL					isLive;
 	BOOL					isACKPending;
+	BOOL					isHeld;			// the Newton said wait: LA with no credit
+	BOOL					isRefused;		// it did not take the last LT packet, because we sent it while held
+	BOOL					isLADue;			// send an LA next
+	BOOL					isResendDue;	// send the last LT packet again
+	int					resendCount;
+	NSTimeInterval		heldTime;		// when the Newton said wait
+	NSTimeInterval		sentTime;		// when we sent the last LT packet
+	NSData *				ltFrame;			// that packet, framed: wFrameBuf may hold an LA by the time we have to resend it
 }
 + (NCError)getSerialPorts:(NSArray *__strong *)outPorts;
 
