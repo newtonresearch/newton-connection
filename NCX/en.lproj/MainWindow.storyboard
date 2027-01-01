@@ -75,7 +75,7 @@
                                                 </button>
                                             </subviews>
                                             <constraints>
-                                                <constraint firstAttribute="bottom" secondItem="zw9-cV-RQW" secondAttribute="bottom" constant="4" id="Sxq-51-vBn"/>
+                                                <constraint firstItem="zw9-cV-RQW" firstAttribute="centerY" secondItem="nMl-oO-7Tk" secondAttribute="centerY" id="Sxq-51-vBn"/>
                                                 <constraint firstAttribute="trailing" secondItem="zw9-cV-RQW" secondAttribute="trailing" constant="13" id="XHK-Jx-TsY"/>
                                             </constraints>
                                         </view>

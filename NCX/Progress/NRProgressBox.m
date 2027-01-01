@@ -39,12 +39,17 @@
 
 //	if progress bar required, fill with blue
 	if (0.0 <= self.barValue && self.barValue <= 1.0) {
+		isActive = YES;
+	}
+	if (isActive && (self.barValue > 0.0 || self.canCancel)) {
 		NSRect bar = bounds;
 		bar.size.height = 2.0;
+		// a faint track along the whole bottom edge, so the bar doesn't appear to float
+		[[NSColor.controlTextColor colorWithAlphaComponent:0.12] setFill];
+		NSRectFillUsingOperation(bar, NSCompositingOperationSourceOver);
 		bar.size.width *= self.barValue;
 		[[NSColor colorWithCalibratedRed:0.086274 green:0.494117 blue:0.984313 alpha:1.0] setFill];
 		NSRectFill(bar);
-		isActive = YES;
 // we could draw the cancel button here rather than use an NSButton in the storyboard as we do at present
 //		if (self.canCancel) {
 //		// draw cancel button : if pressed, highlight it
@@ -53,10 +58,19 @@
 
 // write status text
 	if (self.statusText && self.statusText.length > 0) {
-		NSRect box = NSInsetRect(bounds, 10.0, 3.0);
-		box.origin.y += 4.0;
-		[self.statusText drawWithRect:box options:0 attributes:@{ NSFontAttributeName:[NSFont systemFontOfSize:11.0],
-																					 NSForegroundColorAttributeName:NSColor.blackColor }];
+		NSFont * font = [NSFont systemFontOfSize:11.0];
+		NSMutableParagraphStyle * style = [[NSMutableParagraphStyle alloc] init];
+		style.lineBreakMode = NSLineBreakByTruncatingTail;
+		// the toolbar decides our height, so centre the text: its capitals, as that's what looks centred
+		CGFloat baseline = NSMidY(bounds) - font.capHeight/2.0;
+		NSRect box = NSInsetRect(bounds, 10.0, 0.0);
+		box.size.height = 20.0;		// room for one line, drawn from the top
+		box.origin.y = baseline + font.ascender - box.size.height;
+		if (self.canCancel)
+			box.size.width -= 24.0;		// leave room for the cancel button
+		[self.statusText drawWithRect:box options:NSStringDrawingUsesLineFragmentOrigin attributes:@{ NSFontAttributeName:font,
+																					 NSParagraphStyleAttributeName:style,
+																					 NSForegroundColorAttributeName:NSColor.controlTextColor }];
 		isActive = YES;
 	}
 
@@ -64,7 +78,7 @@
 	// draw Newton logo
 		NSRect box = bounds;
 		box.origin.x += box.size.width/2.0 - 11.0;
-		box.origin.y = 2.0;
+		box.origin.y = NSMidY(bounds) - 11.0;
 		box.size.width = 22.0;
 		box.size.height = 22.0;
 		[[NSImage imageNamed:@"logo"] drawInRect:box];
