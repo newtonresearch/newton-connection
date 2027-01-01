@@ -23,9 +23,10 @@
 ----------------------------------------------------------------------------- */
 @implementation NCSourceSplitViewController
 
-- (void)viewDidLoad
+- (void)viewDidAppear
 {
-	[super viewDidLoad];
+	[super viewDidAppear];
+	// not in viewDidLoad: the view isn't in its window yet at that point
 
 	NCWindowController * wc = self.view.window.windowController;
 	wc.sourceSplitController = self;
