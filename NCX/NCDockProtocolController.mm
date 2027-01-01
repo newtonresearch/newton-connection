@@ -1741,7 +1741,8 @@ NSLog(@"-[NCDockProtocolController cancelOperation] during activity %d", self.op
 		}
 
 		// update persistent stores IN MAIN THREAD
-		dispatch_async(dispatch_get_main_queue(), ^{
+		// and wait for it: this uses the Newton object heap, which isn't thread safe, and so do we below
+		dispatch_sync(dispatch_get_main_queue(), ^{
 			FOREACH(allStores, storeRef)
 				[self.document addStore:storeRef];
 			END_FOREACH;
