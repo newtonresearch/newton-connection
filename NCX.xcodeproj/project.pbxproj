@@ -124,6 +124,7 @@
 		F498A0A116CA59FB009FFFCA /* updatePrefs.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A09E16CA59FB009FFFCA /* updatePrefs.png */; };
 		F498A18716CFAD59009FFFCA /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A18616CFAD59009FFFCA /* logo.png */; };
 		F4A07E681B1222D800D0794A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F4A07E661B1222D800D0794A /* Main.storyboard */; };
+		A77A1C0127E1000000000006 /* AppleTalkPrefsViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = A77A1C0127E1000000000005 /* AppleTalkPrefsViewController.mm */; };
 		F4A07E6E1B12247800D0794A /* SerialPrefsViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = F4A07E6A1B12247800D0794A /* SerialPrefsViewController.mm */; };
 		F4A22417161CB3F700CC47EF /* PkgPart.mm in Sources */ = {isa = PBXBuildFile; fileRef = F4A22416161CB3F700CC47EF /* PkgPart.mm */; };
 		F4A226CA162D70F000CC47EF /* book.png in Resources */ = {isa = PBXBuildFile; fileRef = F4A226C9162D70F000CC47EF /* book.png */; };
@@ -135,6 +136,7 @@
 		F4A927770945EC6400F746B2 /* notes.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F42B570A0926569E00251871 /* notes.tiff */; };
 		F4A927780945EC6400F746B2 /* todos.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F42B570B0926569E00251871 /* todos.tiff */; };
 		F4A927850945EC6400F746B2 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 29B97316FDCFA39411CA2CEA /* main.m */; };
+		A77A1C0127E1000000000002 /* NCAppleTalk.mm in Sources */ = {isa = PBXBuildFile; fileRef = A77A1C0127E1000000000001 /* NCAppleTalk.mm */; };
 		F4A927860945EC6400F746B2 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 660F3E0D028177E0007CB514 /* AppDelegate.mm */; };
 		F4AE325B0A486DC800E008C3 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = F4AE32590A486DC800E008C3 /* Credits.rtf */; };
 		F4B34BA014686A9400954569 /* NSMutableArray-Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = F4381365142B5CFF007ACD37 /* NSMutableArray-Extensions.m */; };
@@ -299,6 +301,8 @@
 /* Begin PBXFileReference section */
 		089C165DFE840E0CC02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		29B97316FDCFA39411CA2CEA /* main.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		A77A1C0127E1000000000001 /* NCAppleTalk.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = NCAppleTalk.mm; sourceTree = "<group>"; };
+		A77A1C0127E1000000000003 /* NCAppleTalk.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NCAppleTalk.h; sourceTree = "<group>"; };
 		660F3E0C028177E0007CB514 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		660F3E0D028177E0007CB514 /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.objcpp; lineEnding = 0; path = AppDelegate.mm; sourceTree = "<group>"; };
 		C915FD2A2E9471DB00C881EC /* Sparkle */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Sparkle; path = ../../Sparkle; sourceTree = "<group>"; };
@@ -502,6 +506,8 @@
 		F498A18616CFAD59009FFFCA /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo.png; sourceTree = "<group>"; };
 		F498A49B16E0CEFD009FFFCA /* DockErrors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = DockErrors.h; sourceTree = "<group>"; };
 		F4A07E671B1222D800D0794A /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/Main.storyboard; sourceTree = "<group>"; };
+		A77A1C0127E1000000000005 /* AppleTalkPrefsViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppleTalkPrefsViewController.mm; path = Preferences/AppleTalkPrefsViewController.mm; sourceTree = "<group>"; };
+		A77A1C0127E1000000000007 /* AppleTalkPrefsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppleTalkPrefsViewController.h; path = Preferences/AppleTalkPrefsViewController.h; sourceTree = "<group>"; };
 		F4A07E691B12247800D0794A /* SerialPrefsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SerialPrefsViewController.h; path = Preferences/SerialPrefsViewController.h; sourceTree = "<group>"; };
 		F4A07E6A1B12247800D0794A /* SerialPrefsViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = SerialPrefsViewController.mm; path = Preferences/SerialPrefsViewController.mm; sourceTree = "<group>"; };
 		F4A22401161C7D8100CC47EF /* PkgPart.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PkgPart.h; sourceTree = "<group>"; };
@@ -722,6 +728,8 @@
 				F4B27EED0FEEA86900EB6E7B /* NCXErrors.h */,
 				660F3E0C028177E0007CB514 /* AppDelegate.h */,
 				660F3E0D028177E0007CB514 /* AppDelegate.mm */,
+				A77A1C0127E1000000000003 /* NCAppleTalk.h */,
+				A77A1C0127E1000000000001 /* NCAppleTalk.mm */,
 				F41D35721653F3D400D4DEE1 /* NCDockProtocolController.h */,
 				F41D35731653F3D400D4DEE1 /* NCDockProtocolController.mm */,
 				F401F0231B206AF30043710A /* Logging.h */,
@@ -1023,6 +1031,8 @@
 				F4D15C1E1E48D6B00065F3B5 /* NCPrefsViewController.m */,
 				F4A07E691B12247800D0794A /* SerialPrefsViewController.h */,
 				F4A07E6A1B12247800D0794A /* SerialPrefsViewController.mm */,
+				A77A1C0127E1000000000007 /* AppleTalkPrefsViewController.h */,
+				A77A1C0127E1000000000005 /* AppleTalkPrefsViewController.mm */,
 			);
 			name = Preferences;
 			sourceTree = "<group>";
@@ -1271,6 +1281,7 @@
 				F446FF230B14D64C002EF3B9 /* Copy Files */,
 				F4FA703309A2034600B62DDB /* Copy Files */,
 				F46117970A87B0EC006CEC0A /* CopyFiles */,
+				A77A1C0127E1000000000004 /* AppleTalk Helper */,
 			);
 			buildRules = (
 			);
@@ -1487,6 +1498,24 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		A77A1C0127E1000000000004 /* AppleTalk Helper */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "AppleTalk Helper";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The helper for docking over AppleTalk. Needs Rust; without it, NCX is built without AppleTalk.\nset -e\nOUT=\"$TARGET_BUILD_DIR/$EXECUTABLE_FOLDER_PATH/dock-appletalk\"\nexport PATH=\"$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\"\nif ! command -v cargo >/dev/null; then\n\techo \"warning: Rust is not installed, so NCX is built without AppleTalk. See https://rustup.rs\"\n\trm -f \"$OUT\"\n\texit 0\nfi\n# not Xcode's own settings, which would confuse cargo\nenv -i HOME=\"$HOME\" PATH=\"$PATH\" MACOSX_DEPLOYMENT_TARGET=10.12 cargo build --release --locked --target x86_64-apple-darwin --manifest-path \"$SRCROOT/AppleTalk/Cargo.toml\" --target-dir \"$DERIVED_FILE_DIR/cargo\"\nmkdir -p \"$(dirname \"$OUT\")\"\ncp \"$DERIVED_FILE_DIR/cargo/x86_64-apple-darwin/release/dock-appletalk\" \"$OUT\"\ncp \"$SRCROOT/AppleTalk/LICENSE\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dock-appletalk-license.txt\"\ncodesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" --options runtime \"$OUT\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		F40C2A2A0D32A5E20046583E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -1562,6 +1591,7 @@
 				F401F0251B21AF3D0043710A /* DeviceViewController.mm in Sources */,
 				F4D8514E1E099F0A0021D442 /* SourceListViewController.mm in Sources */,
 				F4A927860945EC6400F746B2 /* AppDelegate.mm in Sources */,
+				A77A1C0127E1000000000002 /* NCAppleTalk.mm in Sources */,
 				F4F56FDC0AA5CDB300A57788 /* NCXPlugIn.mm in Sources */,
 				F4BC7E440B8884E800CBA178 /* NCXPassthruView.m in Sources */,
 				F47567040F7253CF00517710 /* PackageComponent.mm in Sources */,
@@ -1576,6 +1606,7 @@
 				F450C1AC13FE655500D35BA0 /* EthernetEndpoint.mm in Sources */,
 				F450C1AD13FE655800D35BA0 /* MNPSerialEndpoint.mm in Sources */,
 				F4A07E6E1B12247800D0794A /* SerialPrefsViewController.mm in Sources */,
+				A77A1C0127E1000000000006 /* AppleTalkPrefsViewController.mm in Sources */,
 				F450C1AE13FE656500D35BA0 /* Endpoint.mm in Sources */,
 				F450C1AF13FE656D00D35BA0 /* Cursor.mm in Sources */,
 				F450C1B113FE657300D35BA0 /* Session.mm in Sources */,

@@ -15,11 +15,35 @@ OS emulation platform.
 More information on [NCX](https://newtonresearch.org/connection/) can be found 
 on the [Newton Research](https://newtonresearch.org/) website.
 
+## Docking over AppleTalk
+
+A Newton on Wi-Fi can dock wirelessly, using the AppleTalk option in its Dock 
+app. This is new, and tested with a MessagePad 2000 only.
+
+1. In NCX, turn on AppleTalk in Preferences. macOS asks for an administrator's 
+   password, then and each time NCX opens, because AppleTalk needs direct access
+   to the network hardware.
+2. On the Newton, open Dock, connect via AppleTalk, and choose the Mac.
+
+* **To connect, the Mac must be on the same Wi-Fi network as the Newton.** The
+  Newton ignores the first answers if they come from a Mac that is only wired.
+* **For transfers, also connect the Mac to that network by Ethernet.** 
+  Everything after the first answers then goes over the cable, which can be 
+  much faster and smoother, above all where the Mac's Wi-Fi is unreliable. Once
+  connected, the Mac can even leave the Wi-Fi network, but don't unplug the 
+  cable.
+* Wi-Fi alone works too, only slower.
+
 ## Build Information
 
 The `NCX.xcodeproj` builds NCX as a x86_64-only application using Xcode, 
 tested with Xcode 26.3. There are a bunch of back-compatibility warnings, 
 but no build errors.
+
+Docking over AppleTalk needs [Rust](https://rustup.rs) at build time. Without 
+it, NCX is built without that feature. The helper in the `AppleTalk` folder is 
+a separate program under the GPL version 3, like the
+[TailTalk](https://github.com/FeralFirmware/TailTalk) library it is built on.
 
 Project dependencies include the following frameworks:
 

@@ -1,0 +1,20 @@
+[package]
+name = "dock-appletalk"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "GPL-3.0-only"
+description = "Lets a Newton dock with Newton Connection over AppleTalk"
+publish = false
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+# With changes for Newtons, offered upstream:
+# https://github.com/FeralFirmware/TailTalk/pull/119
+tailtalk = { git = "https://github.com/codepoet80/TailTalk", rev = "f5e77945c38d94256cd1e764a7f45f1891b9665e", features = ["ethertalk"] }
+tailtalk-packets = { git = "https://github.com/codepoet80/TailTalk", rev = "f5e77945c38d94256cd1e764a7f45f1891b9665e" }
+libc = "0.2"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
