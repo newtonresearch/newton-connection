@@ -266,8 +266,8 @@
                             <constraint firstItem="x3z-rg-Xpo" firstAttribute="top" secondItem="ruS-mL-oiv" secondAttribute="top" constant="22" id="Y1c-Wo-Na8"/>
                             <constraint firstItem="x3z-rg-Xpo" firstAttribute="leading" secondItem="ruS-mL-oiv" secondAttribute="leading" constant="25" id="h54-5s-Hie"/>
                         </constraints>
-                        <color key="borderColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                        <color key="fillColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                        <color key="borderColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        <color key="fillColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                         <connections>
                             <outlet property="delegate" destination="wMZ-UM-j41" id="hd1-f5-uxN"/>
                         </connections>

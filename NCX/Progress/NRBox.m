@@ -17,9 +17,27 @@
 
 @implementation NRBox
 
+/* -----------------------------------------------------------------------------
+	A gray that depends on the appearance. Before macOS 10.15, always light.
+----------------------------------------------------------------------------- */
+
+static NSColor * Gray(CGFloat inLight, CGFloat inDark) {
+	if (@available(macOS 10.15, *)) {
+		return [NSColor colorWithName:nil dynamicProvider:^NSColor *(NSAppearance * appearance) {
+			NSAppearanceName name = [appearance bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua, NSAppearanceNameDarkAqua]];
+			return [NSColor colorWithCalibratedWhite:[name isEqualToString:NSAppearanceNameDarkAqua] ? inDark : inLight alpha:1.0];
+		}];
+	}
+	return [NSColor colorWithCalibratedWhite:inLight alpha:1.0];
+}
+
 - (void) awakeFromNib {
 	self.titleFont = [NSFont systemFontOfSize:18.0];	// could try [NSFont fontWithName:@"HelveticaNeue-Light" size:18.0] ?
-	[self.titleCell setTextColor:NSColor.blackColor];
+	[self.titleCell setTextColor:NSColor.controlTextColor];
+	if (self.boxType == NSBoxCustom) {
+		self.fillColor = Gray(0.96, 0.18);
+		self.borderColor = Gray(0.70, 0.35);
+	}
 }
 
 
@@ -39,9 +57,6 @@
 			titleRect.size.width = MIN(titleRect.size.width, boxRect.size.width - (wd * 2.0));
 			// reduce box height to allow for title
 			boxRect.size.height -= (titleRect.size.height + 8);
-
-			[NSColor.whiteColor set];
-			NSRectFill(self.borderRect);
 
 			[self.title drawInRect:titleRect withAttributes:attrs];
 		}

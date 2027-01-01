@@ -94,7 +94,7 @@
                                 <constraint firstItem="VB3-E1-HeE" firstAttribute="leading" secondItem="Jyu-Ze-OGE" secondAttribute="leading" constant="40" id="lBY-kz-HQ0"/>
                             </constraints>
                         </view>
-                        <color key="fillColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                        <color key="fillColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </box>
                     <connections>
                         <outlet property="screenImage" destination="cbV-Qy-Jn8" id="CV1-BS-nrC"/>

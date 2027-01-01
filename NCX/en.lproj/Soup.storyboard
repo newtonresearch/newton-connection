@@ -139,7 +139,7 @@
                                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Title">
                                                                         <font key="font" metaFont="smallSystem"/>
                                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
-                                                                        <color key="backgroundColor" white="0.33333299" alpha="1" colorSpace="calibratedWhite"/>
+                                                                        <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
                                                                     </tableHeaderCell>
                                                                     <textFieldCell key="dataCell" controlSize="small" lineBreakMode="truncatingTail" allowsUndo="NO" alignment="left" title="Text Cell" id="2NR-l7-LqS">
                                                                         <font key="font" metaFont="smallSystem"/>
@@ -156,7 +156,7 @@
                                                                     <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Date Modified">
                                                                         <font key="font" metaFont="smallSystem"/>
                                                                         <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
-                                                                        <color key="backgroundColor" white="0.33333299" alpha="1" colorSpace="calibratedWhite"/>
+                                                                        <color key="backgroundColor" name="headerColor" catalog="System" colorSpace="catalog"/>
                                                                     </tableHeaderCell>
                                                                     <textFieldCell key="dataCell" controlSize="small" lineBreakMode="truncatingTail" allowsUndo="NO" alignment="left" title="Text Cell" id="mNa-B5-55c">
                                                                         <dateFormatter key="formatter" dateStyle="medium" timeStyle="short" id="dPv-Vq-01e"/>
@@ -250,7 +250,7 @@
                             <constraint firstAttribute="trailing" secondItem="TKM-j4-LOw" secondAttribute="trailing" constant="30" id="Zlg-Na-hxu"/>
                             <constraint firstItem="TKM-j4-LOw" firstAttribute="leading" secondItem="Syf-Dh-iE6" secondAttribute="leading" constant="40" id="pCX-p2-McU"/>
                         </constraints>
-                        <color key="fillColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                        <color key="fillColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </box>
                     <connections>
                         <outlet property="_entries" destination="ETQ-ZN-Y5e" id="gQt-XX-BBP"/>

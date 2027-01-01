@@ -119,7 +119,7 @@
 		F47F0AA21577F5F700321DF1 /* source-internal.png in Resources */ = {isa = PBXBuildFile; fileRef = F47F0AA11577F5F700321DF1 /* source-internal.png */; };
 		F484D41114F3C26E00141132 /* BackupComponent.mm in Sources */ = {isa = PBXBuildFile; fileRef = F47567930F73FC5A00517710 /* BackupComponent.mm */; };
 		F48CFFE61E0ACF0F00CCDF0A /* ContentViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = F48CFFE41E0ACF0F00CCDF0A /* ContentViewController.mm */; };
-		F498A09F16CA59FB009FFFCA /* serialPrefs.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A09C16CA59FB009FFFCA /* serialPrefs.png */; };
+		F498A09F16CA59FB009FFFCA /* serialPrefsTemplate.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A09C16CA59FB009FFFCA /* serialPrefsTemplate.png */; };
 		F498A0A016CA59FB009FFFCA /* syncPrefs.tif in Resources */ = {isa = PBXBuildFile; fileRef = F498A09D16CA59FB009FFFCA /* syncPrefs.tif */; };
 		F498A0A116CA59FB009FFFCA /* updatePrefs.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A09E16CA59FB009FFFCA /* updatePrefs.png */; };
 		F498A18716CFAD59009FFFCA /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A18616CFAD59009FFFCA /* logo.png */; };
@@ -174,8 +174,8 @@
 		F4D465AA14D2B70F00FD52A1 /* NCUserInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = F4D465A914D2B70F00FD52A1 /* NCUserInfo.m */; };
 		F4D4671914DABA2A00FD52A1 /* NSString-Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = F4381367142B5CFF007ACD37 /* NSString-Extensions.m */; };
 		F4D851461E0993AC0021D442 /* MainWindow.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F4D851441E0993AC0021D442 /* MainWindow.storyboard */; };
-		F4D851491E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf in Resources */ = {isa = PBXBuildFile; fileRef = F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf */; };
-		F4D8514A1E0994DC0021D442 /* DVTViewNavigators_10_10.pdf in Resources */ = {isa = PBXBuildFile; fileRef = F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10.pdf */; };
+		F4D851491E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf in Resources */ = {isa = PBXBuildFile; fileRef = F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf */; };
+		F4D8514A1E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf in Resources */ = {isa = PBXBuildFile; fileRef = F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf */; };
 		F4D8514E1E099F0A0021D442 /* SourceListViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = F4D8514C1E099F0A0021D442 /* SourceListViewController.mm */; };
 		F4D851521E09A85F0021D442 /* InspectorViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = F4D851501E09A85F0021D442 /* InspectorViewController.mm */; };
 		F4D851551E09AAFD0021D442 /* Device.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F4D851531E09AAFD0021D442 /* Device.storyboard */; };
@@ -500,7 +500,7 @@
 		F48435840954427100777EB8 /* Utilities.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Utilities.h; sourceTree = "<group>"; };
 		F48CFFE31E0ACF0F00CCDF0A /* ContentViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ContentViewController.h; sourceTree = "<group>"; };
 		F48CFFE41E0ACF0F00CCDF0A /* ContentViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = ContentViewController.mm; sourceTree = "<group>"; };
-		F498A09C16CA59FB009FFFCA /* serialPrefs.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = serialPrefs.png; sourceTree = "<group>"; };
+		F498A09C16CA59FB009FFFCA /* serialPrefsTemplate.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = serialPrefsTemplate.png; sourceTree = "<group>"; };
 		F498A09D16CA59FB009FFFCA /* syncPrefs.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = syncPrefs.tif; sourceTree = "<group>"; };
 		F498A09E16CA59FB009FFFCA /* updatePrefs.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = updatePrefs.png; sourceTree = "<group>"; };
 		F498A18616CFAD59009FFFCA /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo.png; sourceTree = "<group>"; };
@@ -570,8 +570,8 @@
 		F4D465A914D2B70F00FD52A1 /* NCUserInfo.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NCUserInfo.m; sourceTree = "<group>"; };
 		F4D47FB80AD2DAC0008C2669 /* SyncClientDescription.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = SyncClientDescription.plist; sourceTree = "<group>"; };
 		F4D851451E0993AC0021D442 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainWindow.storyboard; sourceTree = "<group>"; };
-		F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = DVTViewDebugArea_10_10.pdf; sourceTree = "<group>"; };
-		F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = DVTViewNavigators_10_10.pdf; sourceTree = "<group>"; };
+		F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = DVTViewDebugArea_10_10Template.pdf; sourceTree = "<group>"; };
+		F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = DVTViewNavigators_10_10Template.pdf; sourceTree = "<group>"; };
 		F4D8514B1E099F0A0021D442 /* SourceListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SourceListViewController.h; sourceTree = "<group>"; };
 		F4D8514C1E099F0A0021D442 /* SourceListViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = SourceListViewController.mm; sourceTree = "<group>"; };
 		F4D8514F1E09A85F0021D442 /* InspectorViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InspectorViewController.h; sourceTree = "<group>"; };
@@ -1004,7 +1004,7 @@
 		F498A09616CA58A8009FFFCA /* Prefs Icons */ = {
 			isa = PBXGroup;
 			children = (
-				F498A09C16CA59FB009FFFCA /* serialPrefs.png */,
+				F498A09C16CA59FB009FFFCA /* serialPrefsTemplate.png */,
 				F4A3FE0D16EFC121006DAD9E /* securityPrefs.png */,
 				F498A09D16CA59FB009FFFCA /* syncPrefs.tif */,
 				F498A09E16CA59FB009FFFCA /* updatePrefs.png */,
@@ -1097,8 +1097,8 @@
 			isa = PBXGroup;
 			children = (
 				F498A18616CFAD59009FFFCA /* logo.png */,
-				F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf */,
-				F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10.pdf */,
+				F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf */,
+				F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf */,
 				F498A09616CA58A8009FFFCA /* Prefs Icons */,
 				F4FA65E3099BBF7700B62DDB /* OS Icons */,
 				F4055F691E1699DD004ABB55 /* source-app.png */,
@@ -1436,7 +1436,7 @@
 				F41612870A0A1D9900DE4E68 /* pfnd.stream in Resources */,
 				F41612880A0A1D9900DE4E68 /* todo.stream in Resources */,
 				F4AE325B0A486DC800E008C3 /* Credits.rtf in Resources */,
-				F4D8514A1E0994DC0021D442 /* DVTViewNavigators_10_10.pdf in Resources */,
+				F4D8514A1E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf in Resources */,
 				F41361050A924A7F00B1F970 /* gear.png in Resources */,
 				F42163FC0AD90D58009A9113 /* device.icns in Resources */,
 				F4A07E681B1222D800D0794A /* Main.storyboard in Resources */,
@@ -1449,7 +1449,7 @@
 				F4055F6B1E1699DD004ABB55 /* source-app.png in Resources */,
 				F4D935B41A8120FF0018D949 /* reqp.stream in Resources */,
 				F45C6943113898990025CE32 /* ConnectionHelp in Resources */,
-				F4D851491E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf in Resources */,
+				F4D851491E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf in Resources */,
 				F4B35033147159CB00954569 /* eMate.tiff in Resources */,
 				F4B35034147159CB00954569 /* MP100.tiff in Resources */,
 				F4B35035147159CB00954569 /* MP130.tiff in Resources */,
@@ -1473,7 +1473,7 @@
 				F41D388C165E6F9D00D4DEE1 /* cardStore.png in Resources */,
 				F41D388D165E6F9D00D4DEE1 /* internalStore.png in Resources */,
 				F46F29D7167B53C300EDC91D /* appslot.plist in Resources */,
-				F498A09F16CA59FB009FFFCA /* serialPrefs.png in Resources */,
+				F498A09F16CA59FB009FFFCA /* serialPrefsTemplate.png in Resources */,
 				F498A0A016CA59FB009FFFCA /* syncPrefs.tif in Resources */,
 				F498A0A116CA59FB009FFFCA /* updatePrefs.png in Resources */,
 				F498A18716CFAD59009FFFCA /* logo.png in Resources */,

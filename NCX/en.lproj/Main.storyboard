@@ -240,7 +240,7 @@ CA
                 <tabViewController title="Preferences" selectedTabViewItemIndex="0" tabStyle="toolbar" id="nK3-lR-SVO" sceneMemberID="viewController">
                     <tabViewItems>
                         <tabViewItem label="General" identifier="" image="NSPreferencesGeneral" id="roZ-jM-8wA"/>
-                        <tabViewItem label="Serial" image="serialPrefs" id="f11-qM-7c2" userLabel="Serial"/>
+                        <tabViewItem label="Serial" image="serialPrefsTemplate" id="f11-qM-7c2" userLabel="Serial"/>
                         <tabViewItem label="AppleTalk" image="NSNetwork" id="aTk-Tb-It1" userLabel="AppleTalk"/>
                         <tabViewItem label="Security" image="securityPrefs" id="qKQ-KI-faL" userLabel="Security"/>
                         <tabViewItem label="Update" identifier="" image="updatePrefs" id="LaX-vz-sLX"/>
@@ -696,7 +696,7 @@ CA
         <image name="NSNetwork" width="32" height="32"/>
         <image name="NSPreferencesGeneral" width="32" height="32"/>
         <image name="securityPrefs" width="32" height="32"/>
-        <image name="serialPrefs" width="32" height="32"/>
+        <image name="serialPrefsTemplate" width="32" height="32"/>
         <image name="updatePrefs" width="32" height="32"/>
     </resources>
 </document>

@@ -419,6 +419,8 @@
 		cellView.textField.stringValue = node.name;
 	}
 	if (node.image) {
+		// these are silhouettes: let the system colour them to suit the appearance and selection
+		[node.image setTemplate:YES];
 		cellView.imageView.image = node.image;
 	}
 	return cellView;

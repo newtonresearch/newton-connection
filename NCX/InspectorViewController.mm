@@ -158,7 +158,7 @@ extern void	RedirectStdioOutTranslator(FILE * inFRef);
 		selectionInfo = @"Multiple selection";
 	}
 	if (selectionInfo) {
-		self.text = [[NSAttributedString alloc] initWithString:selectionInfo];
+		self.text = [[NSAttributedString alloc] initWithString:selectionInfo attributes:@{ NSForegroundColorAttributeName:NSColor.secondaryLabelColor }];
 		[self performSegueWithIdentifier:@"Status" sender:self];
 		return;
 	}

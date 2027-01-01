@@ -79,7 +79,7 @@
                             <constraint firstItem="TD4-QX-q0V" firstAttribute="leading" secondItem="Btc-zE-Xwd" secondAttribute="leading" constant="40" id="dHW-QX-Wgq"/>
                             <constraint firstItem="IZM-JO-r7l" firstAttribute="top" secondItem="Btc-zE-Xwd" secondAttribute="top" id="ocR-pM-EKa"/>
                         </constraints>
-                        <color key="fillColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                        <color key="fillColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </box>
                     <connections>
                         <outlet property="passthruView" destination="IZM-JO-r7l" id="3YX-DK-2zO"/>
