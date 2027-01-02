@@ -1012,11 +1012,6 @@ FULL_LOG {
 
 	if (ISNIL(inStoreRef)) {
 		// all stores have been added
-		// now build set of untethered stores (stores in the “library”)
-		NSSet * otherStores = [self.deviceObj.stores filteredSetUsingPredicate:[NSPredicate predicateWithFormat:@"NOT SELF IN %@", self.deviceObj.tetheredStores]];
-		if (otherStores.count > 0) {
-			self.libraryStores = otherStores;
-		}
 		store = nil;
 
 	} else {
@@ -1148,6 +1143,52 @@ FULL_LOG {
 	}
 
 	return results;
+}
+
+
+/* -----------------------------------------------------------------------------
+	Return the stores that are, or were when it disconnected, in the Newton
+	device; and those that aren’t: the stores in the “library”.
+	A document that was opened from a file has never been connected, so we don’t
+	know: then all its stores are treated alike.
+	Args:		--
+	Return:	NSArray of NCStore instances, sorted as above
+----------------------------------------------------------------------------- */
+
+- (NSArray *)connectedStores {
+	NSArray * tethered = self.deviceObj.tetheredStores;
+	if (tethered.count == 0)
+		return self.stores;
+	return [self.stores filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"SELF IN %@", tethered]];
+}
+
+- (NSArray *)libraryStores {
+	NSArray * tethered = self.deviceObj.tetheredStores;
+	if (tethered.count == 0)
+		return @[];
+	return [self.stores filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"NOT SELF IN %@", tethered]];
+}
+
+
+/* -----------------------------------------------------------------------------
+	Delete a store and everything we hold for it.
+	No relationship in our model cascades, so do that here.
+	Args:		inStore
+	Return:	--
+----------------------------------------------------------------------------- */
+
+- (void)deleteStore:(NCStore *)inStore {
+	for (NCSoup * soup in [inStore.soups allObjects]) {
+		NCApp * app = soup.app;
+		for (NCEntry * entry in [soup.entries allObjects])
+			[self.objContext deleteObject:entry];
+		soup.app = nil;
+		[self.objContext deleteObject:soup];
+		if (app && app.soups.count == 0)
+			[self.objContext deleteObject:app];
+	}
+	[self.objContext deleteObject:inStore];
+	[self savePersistentStore];
 }
 
 

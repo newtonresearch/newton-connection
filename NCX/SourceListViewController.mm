@@ -99,7 +99,7 @@
 			[sourceList addObject:tNode];
 		}
 
-		NSArray * stores = document.stores;
+		NSArray * stores = document.connectedStores;
 		for (NCStore * store in stores) {
 			NSTreeNode * tNode = [self makeStoreNode:store];
 			// add it to the DEVICE group
@@ -111,26 +111,28 @@
 			}
 		}
 
-		if (document.libraryStores) {
+		NSArray * libraryStores = document.libraryStores;
+		if (libraryStores.count > 0) {
 			// add them to a new STORE LIBRARY group
 			libraryNode  = [NSTreeNode treeNodeWithRepresentedObject:[[NCSourceGroup alloc] initGroup:@"STORE LIBRARY"]];
 			[sourceList addObject:libraryNode];
 
 			NSMutableArray * sidebarItems = libraryNode.mutableChildNodes;
-			for (NCStore * store in document.libraryStores)
+			for (NCStore * store in libraryStores)
 			{
 				NSTreeNode * tNode = [self makeStoreNode:store];
 				// add it to the LIBRARY group
 				[sidebarItems addObject:tNode];
 			}
-			// expand LIBRARY
-			[sidebarView expandItem:libraryNode];
 		}
 
 		// expand it
 		[sidebarView reloadData];
 		if (internalNode) {
 			[sidebarView expandItem:internalNode];
+		}
+		if (libraryNode) {
+			[sidebarView expandItem:libraryNode];
 		}
 		[sidebarView deselectAll:nil];	// so selecting the device always refreshes its view
 		[sidebarView selectRowIndexes:[NSIndexSet indexSetWithIndex:0] byExtendingSelection:NO];
@@ -297,7 +299,7 @@
 		if (result == NSAlertFirstButtonReturn) {
 			NCDocument * document = self.representedObject;
 			// perform deletion from core data via document
-			[document.deviceObj removeStoresObject: storeObj];
+			[document deleteStore: storeObj];
 			// and remove node from the source view
 			NSMutableArray * sidebarItems = [libraryNode mutableChildNodes];
 			[sidebarItems removeObject:libraryStoreNodeToDelete];

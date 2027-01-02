@@ -1134,6 +1134,9 @@ NSLog(@"-[NCDockProtocolController cancelOperation] during activity %d", self.op
 	infoSrc++;
 
 	// copy info and fix up byte order
+	// Newton OS 2.0 and earlier send less of it, and have no serial number: don’t leave them
+	// with that of the Newton that docked before, which would also give them its document
+	memset(&newtonInfo, 0, sizeof(newtonInfo));
 	unsigned int readLen = (unsigned int)MIN(infoLen, sizeof(NewtonInfo));
 	int32_t * p = (int32_t *) &newtonInfo;
 	for (int i = 0; i < readLen/sizeof(int32_t); i++, infoSrc++)
