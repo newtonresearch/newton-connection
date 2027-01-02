@@ -670,22 +670,34 @@ extern Ref * RSgVarFrame;
 
 - (void)requestScreenshot {
 	self.statusText = @"Checking Newton device…";
+	self.operationInProgress = kScreenshotActivity;	// can be cancelled from here on
 	[self.session doEvent:kDDoRequestScreenCapture];
+}
+
+// user has stopped screen capture on the Newton
+- (void)screenshotStopped {
+	self.statusText = nil;
+	self.operationInProgress = kNoActivity;	// so there is nothing to cancel
+	dispatch_async(dispatch_get_main_queue(), ^{
+		[NSNotificationCenter.defaultCenter postNotificationName:kDockDidStopScreenshotNotification object:self.document];
+	});
 }
 
 // Newton end has checked whether screenshot resources are available
 - (void)screenshotActivated:(NCDockEvent *)inEvent {
 	self.statusText = nil;
+	if (self.operationInProgress != kScreenshotActivity)
+		return;	// cancelled meanwhile; the event to stop screen capture is on its way
 	if (inEvent.tag == kDResult) {		// => result of Toolkit check
 		NewtonErr err = inEvent.value;
 		if (err == noErr) {
 			[self.session suppressTimeout:YES];
-			self.operationInProgress = kScreenshotActivity;
 			dispatch_async(dispatch_get_main_queue(), ^{
 				[NSNotificationCenter.defaultCenter postNotificationName:kDockDidScreenshotNotification object:self.document];
 			});
 		} else {
 			// Toolkit not present - offer to install it
+			self.operationInProgress = kNoActivity;
 			dispatch_async(dispatch_get_main_queue(), ^{
 				NSAlert * alert = [[NSAlert alloc] init];
 				[alert addButtonWithTitle: NSLocalizedString(@"installNTP", nil)];
@@ -862,8 +874,7 @@ extern Ref * RSgVarFrame;
 		BOOL isToolkitInstalled = isInstallingToolkitPackage && inErr == noErr;
 		isInstallingToolkitPackage = NO;
 		if (isToolkitInstalled) {
-			// ask again: the Newton could not enter screen capture mode without the Toolkit,
-			// and the request toggles that mode so we must not assume it is on
+			// ask again: the Newton could not enter screen capture mode without the Toolkit
 			[self requestScreenshot];
 		} else {
 			[NSNotificationCenter.defaultCenter postNotificationName:kDockDidOperationNotification object:self.document userInfo:@{@"operation":[NSNumber numberWithInt:kPackageActivity],@"error":[NSNumber numberWithInt:inErr]}];

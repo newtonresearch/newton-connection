@@ -15,10 +15,13 @@
 #define kDDoRequestScreenCapture	'SCRN'
 #define kDDoTakeScreenshot			'SNAP'
 #define kDDoCancelScreenCapture	'NSCR'
+#define kDDoCheckScreenCapture	'SCST'
 
 
 @interface NCScreenshotComponent : NCComponent
 {
 	BOOL isScreenshotExtensionInstalled;
+	BOOL isCapturing;
+	BOOL isCheckQueued;
 }
 @end

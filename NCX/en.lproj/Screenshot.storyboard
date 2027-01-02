@@ -64,10 +64,14 @@
                                                 <buttonCell key="cell" type="push" title="Take Screenshot" bezelStyle="rounded" alignment="center" enabled="NO" state="on" borderStyle="border" imageScaling="proportionallyDown" sound="click" inset="2" id="8Gw-tr-ElZ">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="system"/>
+                                                    <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
                                                 </buttonCell>
                                                 <connections>
                                                     <action selector="sayCheese:" target="wol-Rw-sLp" id="2wP-PY-R7T"/>
                                                     <binding destination="wol-Rw-sLp" name="enabled" keyPath="self.canTakeTheShot" id="q7m-aS-KET"/>
+                                                    <binding destination="wol-Rw-sLp" name="title" keyPath="self.buttonTitle" id="bT1-tL-e0x"/>
                                                 </connections>
                                             </button>
                                         </subviews>
