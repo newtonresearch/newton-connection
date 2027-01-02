@@ -36,12 +36,15 @@ app. This is new, and tested with a MessagePad 2000 only.
 
 ## Build Information
 
-The `NCX.xcodeproj` builds NCX as a x86_64-only application using Xcode, 
-tested with Xcode 26.3. There are a bunch of back-compatibility warnings, 
+The `NCX.xcodeproj` builds NCX as a universal application (Apple Silicon and 
+Intel) using Xcode, tested with Xcode 26.6. On the command line, add 
+`-destination generic/platform=macOS`; otherwise `xcodebuild` builds only for 
+the Mac it runs on. There are a bunch of back-compatibility warnings, 
 but no build errors.
 
 Docking over AppleTalk needs [Rust](https://rustup.rs) at build time. Without 
-it, NCX is built without that feature. The helper in the `AppleTalk` folder is 
+it, NCX is built without that feature. A universal helper needs both targets: 
+`rustup target add aarch64-apple-darwin x86_64-apple-darwin`. The helper in the `AppleTalk` folder is 
 a separate program under the GPL version 3, like the
 [TailTalk](https://github.com/FeralFirmware/TailTalk) library it is built on.
 
@@ -53,8 +56,7 @@ Project dependencies include the following frameworks:
   against that. Make an Xcode workspace that includes NCX and the Newton 
   framework for an easier debug life.
   * newton-framework is include at project directory level as Newton.framework,
-    compiled as a x86_64 binary for convenience. An Apple Silicon version of 
-    the Newton framework is under development as of July 2026 
+    compiled as a universal binary for convenience.
 * [Sparkle](https://github.com/sparkle-project/Sparkle) for automatically 
   updating the app. You should download that separately and link against the 
   framework that project builds.
