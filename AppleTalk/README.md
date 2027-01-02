@@ -38,4 +38,5 @@ Mac's Wi-Fi, and everything else over the cable.
 
 - `src/lib.rs` is the reusable part, `src/main.rs` the command line.
 - A lost packet costs about a quarter of a second to the Newton, and up to 5 seconds from it (its own fixed resend time).
+- `tools/nbp-probe.py` finds out which AppleTalk replies a Newton accepts, if one can't find the Mac.
 - GPL-3.0, like TailTalk.
