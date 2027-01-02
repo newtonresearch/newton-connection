@@ -61,7 +61,7 @@
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="118" id="Spd-c2-SoD"/>
                                                 </constraints>
-                                                <buttonCell key="cell" type="roundTextured" title="Take Screenshot" bezelStyle="texturedRounded" alignment="center" enabled="NO" state="on" borderStyle="border" imageScaling="proportionallyDown" sound="click" inset="2" id="8Gw-tr-ElZ">
+                                                <buttonCell key="cell" type="push" title="Take Screenshot" bezelStyle="rounded" alignment="center" enabled="NO" state="on" borderStyle="border" imageScaling="proportionallyDown" sound="click" inset="2" id="8Gw-tr-ElZ">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="system"/>
                                                 </buttonCell>

@@ -702,7 +702,7 @@ extern Ref * RSgVarFrame;
 					NSURL * path = [[NSBundle mainBundle] URLForResource: @"Toolkit" withExtension: @"newtonpkg"];
 					isInstallingToolkitPackage = YES;
 					[self installPackages:@[path]];
-					// when installed, come back here w/ noErr to activate the screenshot panel
+					// when installed, -installDone: requests the screenshot session again
 				} else {
 					// user doesn’t actually want a screenshot
 					self.operationInProgress = kNoActivity;
@@ -859,10 +859,12 @@ extern Ref * RSgVarFrame;
 	self.operationInProgress = kNoActivity;
 	dispatch_async(dispatch_get_main_queue(), ^{
 		[self.document.windowController stopProgress];
-		if (isInstallingToolkitPackage) {
-			isInstallingToolkitPackage = NO;
-			// try -screenshotActivated: again, this time w/ noErr
-			[self screenshotActivated:[NCDockEvent makeEvent:kDResult value:noErr]];
+		BOOL isToolkitInstalled = isInstallingToolkitPackage && inErr == noErr;
+		isInstallingToolkitPackage = NO;
+		if (isToolkitInstalled) {
+			// ask again: the Newton could not enter screen capture mode without the Toolkit,
+			// and the request toggles that mode so we must not assume it is on
+			[self requestScreenshot];
 		} else {
 			[NSNotificationCenter.defaultCenter postNotificationName:kDockDidOperationNotification object:self.document userInfo:@{@"operation":[NSNumber numberWithInt:kPackageActivity],@"error":[NSNumber numberWithInt:inErr]}];
 		}
