@@ -23,9 +23,10 @@
 ----------------------------------------------------------------------------- */
 @implementation NCSourceSplitViewController
 
-- (void)viewDidLoad
+- (void)viewDidAppear
 {
-	[super viewDidLoad];
+	[super viewDidAppear];
+	// not in viewDidLoad: the view isn't in its window yet at that point
 
 	NCWindowController * wc = self.view.window.windowController;
 	wc.sourceSplitController = self;
@@ -83,6 +84,9 @@
 	self.representedObject = document;
 	if (document.deviceObj) {
 		NSTreeNode * tNode, * internalNode = nil;
+		// start afresh: a window reused when its Newton docks again is repopulated
+		[sourceList removeAllObjects];
+		libraryNode = nil;
 		// add to the DEVICE group
 		tNode = [NSTreeNode treeNodeWithRepresentedObject:document.deviceObj];
 		[sourceList addObject:tNode];
@@ -95,7 +99,7 @@
 			[sourceList addObject:tNode];
 		}
 
-		NSArray * stores = document.stores;
+		NSArray * stores = document.connectedStores;
 		for (NCStore * store in stores) {
 			NSTreeNode * tNode = [self makeStoreNode:store];
 			// add it to the DEVICE group
@@ -107,20 +111,19 @@
 			}
 		}
 
-		if (document.libraryStores) {
+		NSArray * libraryStores = document.libraryStores;
+		if (libraryStores.count > 0) {
 			// add them to a new STORE LIBRARY group
 			libraryNode  = [NSTreeNode treeNodeWithRepresentedObject:[[NCSourceGroup alloc] initGroup:@"STORE LIBRARY"]];
 			[sourceList addObject:libraryNode];
 
 			NSMutableArray * sidebarItems = libraryNode.mutableChildNodes;
-			for (NCStore * store in document.libraryStores)
+			for (NCStore * store in libraryStores)
 			{
 				NSTreeNode * tNode = [self makeStoreNode:store];
 				// add it to the LIBRARY group
 				[sidebarItems addObject:tNode];
 			}
-			// expand LIBRARY
-			[sidebarView expandItem:libraryNode];
 		}
 
 		// expand it
@@ -128,6 +131,10 @@
 		if (internalNode) {
 			[sidebarView expandItem:internalNode];
 		}
+		if (libraryNode) {
+			[sidebarView expandItem:libraryNode];
+		}
+		[sidebarView deselectAll:nil];	// so selecting the device always refreshes its view
 		[sidebarView selectRowIndexes:[NSIndexSet indexSetWithIndex:0] byExtendingSelection:NO];
 		[sidebarView setEnabled:YES];
 	}
@@ -292,7 +299,7 @@
 		if (result == NSAlertFirstButtonReturn) {
 			NCDocument * document = self.representedObject;
 			// perform deletion from core data via document
-			[document.deviceObj removeStoresObject: storeObj];
+			[document deleteStore: storeObj];
 			// and remove node from the source view
 			NSMutableArray * sidebarItems = [libraryNode mutableChildNodes];
 			[sidebarItems removeObject:libraryStoreNodeToDelete];
@@ -414,6 +421,8 @@
 		cellView.textField.stringValue = node.name;
 	}
 	if (node.image) {
+		// these are silhouettes: let the system colour them to suit the appearance and selection
+		[node.image setTemplate:YES];
 		cellView.imageView.image = node.image;
 	}
 	return cellView;

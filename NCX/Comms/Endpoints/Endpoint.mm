@@ -34,6 +34,7 @@
  */
 
 #import "DockEventQueue.h"
+#include <sys/stat.h>
 #import "DockErrors.h"
 #import "Logging.h"
 
@@ -167,8 +168,15 @@ MINIMUM_LOG {
 			[NCDockEventQueue.sharedQueue readEvent:&rData];
 		}
 	} else if (count == 0) {
-		err = kDockErrDisconnected;
-		err = noErr; // FIXME: matt: be relaxed about this. Maybe the next package goes through?
+		// On a socket, end-of-file means the peer closed the connection: nothing more
+		// will arrive, and select() keeps reporting it readable, so carrying on would
+		// spin. Serial reads can return 0 without the Newton having gone, so stay
+		// relaxed about those.
+		struct stat st;
+		if (fstat(self.rfd, &st) == 0 && S_ISSOCK(st.st_mode))
+			err = kDockErrDisconnected;
+		else
+			err = noErr; // FIXME: matt: be relaxed about this. Maybe the next package goes through?
 	} else {
 		err = kDockErrDesktopError;
 	}
@@ -476,6 +484,7 @@ MINIMUM_LOG {
 	int err;
 	NCEndpoint * ep = nil;	// => is listening; once connected, ep is the current endpoint
 	int maxfd;
+	NSTimeInterval lastActivity = NSProcessInfo.processInfo.systemUptime;
 
 	pipe(pipefd);	// create write-signal pipe
 
@@ -490,6 +499,7 @@ MINIMUM_LOG {
 		if (ep == nil) {
 			// we’re listening…
 			FD_ZERO(&rfds);
+			FD_ZERO(&wfds);
 			maxfd = 0;
 			for (NCEndpoint * epi in listeners) {
 				FD_SET(epi.rfd, &rfds);
@@ -498,7 +508,8 @@ MINIMUM_LOG {
 			nfds = select(maxfd+1, &rfds, NULL, NULL, NULL);
 
 		} else {
-			tv.tv_sec = ep.timeout;
+			// wake up every second: the endpoint may have to send something again
+			tv.tv_sec = 1;
 			tv.tv_usec = 0;
 
 			FD_ZERO(&rfds);
@@ -517,6 +528,7 @@ MINIMUM_LOG {
 		}
 
 		if (nfds > 0) {	// socket is available
+			lastActivity = NSProcessInfo.processInfo.systemUptime;
 			if (ep == nil) {
 				// we were listening… find the endpoint that connected
 				for (NCEndpoint * epi in listeners) {
@@ -550,12 +562,16 @@ MINIMUM_LOG {
 				}
 			}
 
-			if (FD_ISSET(ep.wfd, &wfds)) {
+			if (err == noErr && FD_ISSET(ep.wfd, &wfds)) {
 				// we can write
 				err = [ep writeDispatchSource];
 //if (err) REPprintf("-[NCEndpointController doIOEventLoop] writeDispatchSource -> error %d\n",err);
 			}
-		} else if (nfds == 0) {	// timeout
+		} else if (nfds == 0) {	// nothing happened for a second
+			if (NSProcessInfo.processInfo.systemUptime - lastActivity < ep.timeout)
+				continue;
+			// timeout
+			lastActivity = NSProcessInfo.processInfo.systemUptime;
 			if (--timeoutSuppressionCount < 0) {
 //REPprintf("select(): timeout\n");
 				err = kDockErrIdleTooLong;

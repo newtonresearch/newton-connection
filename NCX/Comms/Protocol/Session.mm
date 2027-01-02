@@ -240,6 +240,11 @@ DeclareException(exBadArgs, exRootException);
 	[dockEventQueue addEvent: req];
 }
 
+- (void)requeueEvent:(NCDockEvent *)inEvent
+{
+	[dockEventQueue addEvent: inEvent];
+}
+
 - (void) doEvent: (EventType) inCmd data: (const void *) inData length: (unsigned int) inLength
 {
 	NCDockEvent * req = [NCDockEvent makeEvent: inCmd length: inLength data: (void *)inData length: inLength];

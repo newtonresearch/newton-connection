@@ -60,6 +60,8 @@
 	screenImage.screenSize = self.document.deviceObj.screenSize;
 
 	self.canTakeTheShot = NO;
+	self.buttonTitle = @"Take Screenshot";
+	isCaptureStopped = NO;
 	if (gNCNub.isTethered) {
 		// establish screenshot capability w/ session
 		self.instructions = @"Please wait…";
@@ -68,6 +70,10 @@
 		[NSNotificationCenter.defaultCenter addObserver:self
 															selector:@selector(dockDidScreenshot:)
 																 name:kDockDidScreenshotNotification
+															  object:self.view.window.windowController.document];
+		[NSNotificationCenter.defaultCenter addObserver:self
+															selector:@selector(dockDidStopScreenshot:)
+																 name:kDockDidStopScreenshotNotification
 															  object:self.view.window.windowController.document];
 		[gNCNub requestScreenshot];
 	} else {
@@ -101,6 +107,22 @@
 	self.instructions = @"Compose the screen on your Newton device.";
 	self.icon = [NSImage imageNamed:@"imageCapture"];
 	self.canTakeTheShot = YES;
+	self.buttonTitle = @"Take Screenshot";
+	isCaptureStopped = NO;
+}
+
+
+/* -----------------------------------------------------------------------------
+	The user stopped screen capture on the Newton; the button starts it again.
+----------------------------------------------------------------------------- */
+
+- (void)dockDidStopScreenshot:(NSNotification *)inNotification
+{
+	self.instructions = @"Screen capture was stopped on the Newton.";
+	self.icon = [NSImage imageNamed:@"imageCapture-dim"];
+	self.canTakeTheShot = YES;
+	self.buttonTitle = @"Start Again";
+	isCaptureStopped = YES;
 }
 
 
@@ -114,6 +136,10 @@
 	self.icon = [NSImage imageNamed:@"imageCapture-dim"];
 	self.canTakeTheShot = NO;
 
+	if (isCaptureStopped) {
+		[gNCNub requestScreenshot];
+		return;
+	}
 	[gNCNub takeScreenshot];
 // the received image is saved in document.screenshot which is bound to the UI
 }

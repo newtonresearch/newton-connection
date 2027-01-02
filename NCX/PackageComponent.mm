@@ -27,8 +27,21 @@
 - (id)initWithProtocolController:(NCDockProtocolController *)inController {
 	if (self = [super initWithProtocolController: inController]) {
 		isPkgFinderExtensionInstalled = NO;
+		// we outlive the connection, but the Newton forgets the extension when it ends
+		[NSNotificationCenter.defaultCenter addObserver:self
+															selector:@selector(disconnected:)
+																 name:kDockDidDisconnectNotification
+															  object:nil];
 	}
 	return self;
+}
+
+- (void)dealloc {
+	[NSNotificationCenter.defaultCenter removeObserver:self];
+}
+
+- (void)disconnected:(NSNotification *)inNotification {
+	isPkgFinderExtensionInstalled = NO;
 }
 
 

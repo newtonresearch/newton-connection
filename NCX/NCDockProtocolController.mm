@@ -17,6 +17,7 @@
 
 #import "NCDockProtocolController.h"
 #import "NCDocument.h"
+
 #import "NCWindowController.h"
 #import "DockProtocol.h"
 #import "PlugInUtilities.h"
@@ -31,6 +32,8 @@
 #import "Newton1Component.h"
 //#import "SyncComponent.h"
 #import "Utilities.h"
+
+extern NSString * DeviceId(const NewtonInfo * info);	// NCDocument.mm
 
 extern void		InitDrawing(CGContextRef inContext, int inScreenHeight);
 extern void		DrawBits(const char * inBits, unsigned inHeight, unsigned inWidth, unsigned inRowBytes, unsigned inDepth);
@@ -122,6 +125,10 @@ FindStringInArray(NSArray * inArray, NSString * inStr)
 
 // state
 	BOOL isMerelyChangingEndpointOptions;
+	BOOL isDisconnectRequested;		// we asked to disconnect (window closed, sleep): don’t listen again
+	BOOL isListeningWithoutDocument;	// a session ended: listening on behalf of its window, or a new one
+	NCDocument *__weak lastDocument;	// window of the session that ended; reused if the same Newton docks again
+	NSString * lastDeviceId;			// ...and the id of the Newton it records
 	BOOL isAutoDocking;
 	BOOL isAutoSyncing;
 
@@ -177,7 +184,14 @@ NCDockProtocolController * gNCNub = nil;
 	}
 	if (self.isAvailable) {
 		gNCNub.document = inDocument;
-		[gNCNub.session open];
+		if (gNCNub->isListeningWithoutDocument || gNCNub.isTethered) {
+			// already listening (a session ended and nobody has docked since), or
+			// a Newton has just docked and this new window is to take it up
+			gNCNub->isListeningWithoutDocument = NO;
+			gNCNub->lastDocument = nil;
+		} else {
+			[gNCNub.session open];
+		}
 		return gNCNub;
 	}
 	return nil;
@@ -240,6 +254,10 @@ extern Ref * RSgVarFrame;
 															  object:nil];
 
 		isMerelyChangingEndpointOptions = NO;
+		isDisconnectRequested = NO;
+		isListeningWithoutDocument = NO;
+		lastDocument = nil;
+		lastDeviceId = nil;
 	}
 	return self;
 }
@@ -271,7 +289,25 @@ extern Ref * RSgVarFrame;
 	// update the document
 	_isTethered = YES;
 	dispatch_async(dispatch_get_main_queue(), ^{
-		[self.document setDevice:self.newtonName info:self.newtonInfo];
+		if (self.document == nil) {
+			// we were listening after a session ended: if the same Newton has docked
+			// again take it up in that session’s window, otherwise open a new one
+			NCDocument * doc = lastDocument;
+			isListeningWithoutDocument = NO;
+			lastDocument = nil;
+			if (doc && [lastDeviceId isEqualToString:DeviceId(self.newtonInfo)]) {
+				self.document = doc;
+				[doc reconnected:self device:self.newtonName info:self.newtonInfo];
+				[doc showWindows];
+			} else {
+				NSError * err = nil;
+				// the new document binds to us; since we are tethered it doesn’t listen again
+				[NSDocumentController.sharedDocumentController openUntitledDocumentAndDisplay:YES error:&err];
+				[self.document setDevice:self.newtonName info:self.newtonInfo];
+			}
+		} else {
+			[self.document setDevice:self.newtonName info:self.newtonInfo];
+		}
 
 		if (self.protocolVersion >= kDanteProtocolVersion) {
 			// show stores
@@ -310,27 +346,64 @@ extern Ref * RSgVarFrame;
 
 
 /* -----------------------------------------------------------------------------
+	Disconnect from Newton device and stop listening: the connection window is
+	closing or the Mac is going to sleep.
+	Args:		--
+	Return:	--
+----------------------------------------------------------------------------- */
+
+- (void)disconnectAndStopListening {
+	isDisconnectRequested = YES;
+	[self disconnect];
+}
+
+
+/* -----------------------------------------------------------------------------
 	Respond to Newton device disconnection.
 	The session’s -waitForEvent posts this notification when its event queue has
 	no more events (because its endpoint has an error -- like disconnection).
-	Args:		--
+	Unless we asked for the disconnection (window closed, going to sleep) start
+	listening again, so the next Newton can dock without relaunching NCX:
+	a session that ended leaves its document as a read-only record of that
+	Newton, so open a new connection window to listen; a connection attempt
+	that failed before docking keeps listening in the same window.
+	Args:		inNotification
 	Return:	--
 ----------------------------------------------------------------------------- */
 
 - (void)disconnected:(NSNotification *)inNotification {
 	REPflush();
 
+	BOOL wasRequested = isDisconnectRequested;
+	isDisconnectRequested = NO;
+
 	if (self.isTethered) {
+		// remember this session’s window so we can reuse it if the same Newton docks again
+		lastDocument = self.document;
+		lastDeviceId = DeviceId(self.newtonInfo);
 		_isTethered = NO;
 		[NSNotificationCenter.defaultCenter postNotificationName:kDockDidOperationNotification object:self.document userInfo:@{@"operation":[NSNumber numberWithInt:self.operationInProgress],@"error":[NSNumber numberWithInt:kDockErrDisconnected]}];
 		self.operationInProgress = kNoActivity;
-		[self.document disconnected];
+		[self.document disconnected];	// unbinds the document from the dock
 	}
 	if (isMerelyChangingEndpointOptions) {
 		isMerelyChangingEndpointOptions = NO;
-		// we want to listen again after changing serial port (for example)
-		[self.session open];
+		wasRequested = NO;	// we do want to listen again after changing serial port (for example)
 	}
+	if (wasRequested)
+		return;
+
+	// give the old session’s I/O thread a moment to close the serial port before we reopen it
+	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+		if (self.isTethered)
+			return;
+		if (self.document == nil) {
+			// the session’s window is now its Newton’s read-only record: listen without a
+			// window, and choose which window takes up the connection when a Newton docks
+			isListeningWithoutDocument = YES;
+		}
+		[self.session open];
+	});
 }
 
 
@@ -597,22 +670,34 @@ extern Ref * RSgVarFrame;
 
 - (void)requestScreenshot {
 	self.statusText = @"Checking Newton device…";
+	self.operationInProgress = kScreenshotActivity;	// can be cancelled from here on
 	[self.session doEvent:kDDoRequestScreenCapture];
+}
+
+// user has stopped screen capture on the Newton
+- (void)screenshotStopped {
+	self.statusText = nil;
+	self.operationInProgress = kNoActivity;	// so there is nothing to cancel
+	dispatch_async(dispatch_get_main_queue(), ^{
+		[NSNotificationCenter.defaultCenter postNotificationName:kDockDidStopScreenshotNotification object:self.document];
+	});
 }
 
 // Newton end has checked whether screenshot resources are available
 - (void)screenshotActivated:(NCDockEvent *)inEvent {
 	self.statusText = nil;
+	if (self.operationInProgress != kScreenshotActivity)
+		return;	// cancelled meanwhile; the event to stop screen capture is on its way
 	if (inEvent.tag == kDResult) {		// => result of Toolkit check
 		NewtonErr err = inEvent.value;
 		if (err == noErr) {
 			[self.session suppressTimeout:YES];
-			self.operationInProgress = kScreenshotActivity;
 			dispatch_async(dispatch_get_main_queue(), ^{
 				[NSNotificationCenter.defaultCenter postNotificationName:kDockDidScreenshotNotification object:self.document];
 			});
 		} else {
 			// Toolkit not present - offer to install it
+			self.operationInProgress = kNoActivity;
 			dispatch_async(dispatch_get_main_queue(), ^{
 				NSAlert * alert = [[NSAlert alloc] init];
 				[alert addButtonWithTitle: NSLocalizedString(@"installNTP", nil)];
@@ -629,7 +714,7 @@ extern Ref * RSgVarFrame;
 					NSURL * path = [[NSBundle mainBundle] URLForResource: @"Toolkit" withExtension: @"newtonpkg"];
 					isInstallingToolkitPackage = YES;
 					[self installPackages:@[path]];
-					// when installed, come back here w/ noErr to activate the screenshot panel
+					// when installed, -installDone: requests the screenshot session again
 				} else {
 					// user doesn’t actually want a screenshot
 					self.operationInProgress = kNoActivity;
@@ -786,10 +871,11 @@ extern Ref * RSgVarFrame;
 	self.operationInProgress = kNoActivity;
 	dispatch_async(dispatch_get_main_queue(), ^{
 		[self.document.windowController stopProgress];
-		if (isInstallingToolkitPackage) {
-			isInstallingToolkitPackage = NO;
-			// try -screenshotActivated: again, this time w/ noErr
-			[self screenshotActivated:[NCDockEvent makeEvent:kDResult value:noErr]];
+		BOOL isToolkitInstalled = isInstallingToolkitPackage && inErr == noErr;
+		isInstallingToolkitPackage = NO;
+		if (isToolkitInstalled) {
+			// ask again: the Newton could not enter screen capture mode without the Toolkit
+			[self requestScreenshot];
 		} else {
 			[NSNotificationCenter.defaultCenter postNotificationName:kDockDidOperationNotification object:self.document userInfo:@{@"operation":[NSNumber numberWithInt:kPackageActivity],@"error":[NSNumber numberWithInt:inErr]}];
 		}
@@ -1048,6 +1134,9 @@ NSLog(@"-[NCDockProtocolController cancelOperation] during activity %d", self.op
 	infoSrc++;
 
 	// copy info and fix up byte order
+	// Newton OS 2.0 and earlier send less of it, and have no serial number: don’t leave them
+	// with that of the Newton that docked before, which would also give them its document
+	memset(&newtonInfo, 0, sizeof(newtonInfo));
 	unsigned int readLen = (unsigned int)MIN(infoLen, sizeof(NewtonInfo));
 	int32_t * p = (int32_t *) &newtonInfo;
 	for (int i = 0; i < readLen/sizeof(int32_t); i++, infoSrc++)
@@ -1668,7 +1757,8 @@ NSLog(@"-[NCDockProtocolController cancelOperation] during activity %d", self.op
 		}
 
 		// update persistent stores IN MAIN THREAD
-		dispatch_async(dispatch_get_main_queue(), ^{
+		// and wait for it: this uses the Newton object heap, which isn't thread safe, and so do we below
+		dispatch_sync(dispatch_get_main_queue(), ^{
 			FOREACH(allStores, storeRef)
 				[self.document addStore:storeRef];
 			END_FOREACH;

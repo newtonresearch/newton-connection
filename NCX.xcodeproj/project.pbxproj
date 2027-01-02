@@ -119,11 +119,12 @@
 		F47F0AA21577F5F700321DF1 /* source-internal.png in Resources */ = {isa = PBXBuildFile; fileRef = F47F0AA11577F5F700321DF1 /* source-internal.png */; };
 		F484D41114F3C26E00141132 /* BackupComponent.mm in Sources */ = {isa = PBXBuildFile; fileRef = F47567930F73FC5A00517710 /* BackupComponent.mm */; };
 		F48CFFE61E0ACF0F00CCDF0A /* ContentViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = F48CFFE41E0ACF0F00CCDF0A /* ContentViewController.mm */; };
-		F498A09F16CA59FB009FFFCA /* serialPrefs.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A09C16CA59FB009FFFCA /* serialPrefs.png */; };
+		F498A09F16CA59FB009FFFCA /* serialPrefsTemplate.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A09C16CA59FB009FFFCA /* serialPrefsTemplate.png */; };
 		F498A0A016CA59FB009FFFCA /* syncPrefs.tif in Resources */ = {isa = PBXBuildFile; fileRef = F498A09D16CA59FB009FFFCA /* syncPrefs.tif */; };
 		F498A0A116CA59FB009FFFCA /* updatePrefs.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A09E16CA59FB009FFFCA /* updatePrefs.png */; };
 		F498A18716CFAD59009FFFCA /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = F498A18616CFAD59009FFFCA /* logo.png */; };
 		F4A07E681B1222D800D0794A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F4A07E661B1222D800D0794A /* Main.storyboard */; };
+		A77A1C0127E1000000000006 /* AppleTalkPrefsViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = A77A1C0127E1000000000005 /* AppleTalkPrefsViewController.mm */; };
 		F4A07E6E1B12247800D0794A /* SerialPrefsViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = F4A07E6A1B12247800D0794A /* SerialPrefsViewController.mm */; };
 		F4A22417161CB3F700CC47EF /* PkgPart.mm in Sources */ = {isa = PBXBuildFile; fileRef = F4A22416161CB3F700CC47EF /* PkgPart.mm */; };
 		F4A226CA162D70F000CC47EF /* book.png in Resources */ = {isa = PBXBuildFile; fileRef = F4A226C9162D70F000CC47EF /* book.png */; };
@@ -135,6 +136,7 @@
 		F4A927770945EC6400F746B2 /* notes.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F42B570A0926569E00251871 /* notes.tiff */; };
 		F4A927780945EC6400F746B2 /* todos.tiff in Resources */ = {isa = PBXBuildFile; fileRef = F42B570B0926569E00251871 /* todos.tiff */; };
 		F4A927850945EC6400F746B2 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 29B97316FDCFA39411CA2CEA /* main.m */; };
+		A77A1C0127E1000000000002 /* NCAppleTalk.mm in Sources */ = {isa = PBXBuildFile; fileRef = A77A1C0127E1000000000001 /* NCAppleTalk.mm */; };
 		F4A927860945EC6400F746B2 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 660F3E0D028177E0007CB514 /* AppDelegate.mm */; };
 		F4AE325B0A486DC800E008C3 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = F4AE32590A486DC800E008C3 /* Credits.rtf */; };
 		F4B34BA014686A9400954569 /* NSMutableArray-Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = F4381365142B5CFF007ACD37 /* NSMutableArray-Extensions.m */; };
@@ -172,8 +174,8 @@
 		F4D465AA14D2B70F00FD52A1 /* NCUserInfo.m in Sources */ = {isa = PBXBuildFile; fileRef = F4D465A914D2B70F00FD52A1 /* NCUserInfo.m */; };
 		F4D4671914DABA2A00FD52A1 /* NSString-Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = F4381367142B5CFF007ACD37 /* NSString-Extensions.m */; };
 		F4D851461E0993AC0021D442 /* MainWindow.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F4D851441E0993AC0021D442 /* MainWindow.storyboard */; };
-		F4D851491E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf in Resources */ = {isa = PBXBuildFile; fileRef = F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf */; };
-		F4D8514A1E0994DC0021D442 /* DVTViewNavigators_10_10.pdf in Resources */ = {isa = PBXBuildFile; fileRef = F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10.pdf */; };
+		F4D851491E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf in Resources */ = {isa = PBXBuildFile; fileRef = F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf */; };
+		F4D8514A1E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf in Resources */ = {isa = PBXBuildFile; fileRef = F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf */; };
 		F4D8514E1E099F0A0021D442 /* SourceListViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = F4D8514C1E099F0A0021D442 /* SourceListViewController.mm */; };
 		F4D851521E09A85F0021D442 /* InspectorViewController.mm in Sources */ = {isa = PBXBuildFile; fileRef = F4D851501E09A85F0021D442 /* InspectorViewController.mm */; };
 		F4D851551E09AAFD0021D442 /* Device.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F4D851531E09AAFD0021D442 /* Device.storyboard */; };
@@ -299,6 +301,8 @@
 /* Begin PBXFileReference section */
 		089C165DFE840E0CC02AAC07 /* English */ = {isa = PBXFileReference; fileEncoding = 10; lastKnownFileType = text.plist.strings; name = English; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		29B97316FDCFA39411CA2CEA /* main.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		A77A1C0127E1000000000001 /* NCAppleTalk.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = NCAppleTalk.mm; sourceTree = "<group>"; };
+		A77A1C0127E1000000000003 /* NCAppleTalk.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NCAppleTalk.h; sourceTree = "<group>"; };
 		660F3E0C028177E0007CB514 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		660F3E0D028177E0007CB514 /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.objcpp; lineEnding = 0; path = AppDelegate.mm; sourceTree = "<group>"; };
 		C915FD2A2E9471DB00C881EC /* Sparkle */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Sparkle; path = ../../Sparkle; sourceTree = "<group>"; };
@@ -496,12 +500,14 @@
 		F48435840954427100777EB8 /* Utilities.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Utilities.h; sourceTree = "<group>"; };
 		F48CFFE31E0ACF0F00CCDF0A /* ContentViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ContentViewController.h; sourceTree = "<group>"; };
 		F48CFFE41E0ACF0F00CCDF0A /* ContentViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = ContentViewController.mm; sourceTree = "<group>"; };
-		F498A09C16CA59FB009FFFCA /* serialPrefs.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = serialPrefs.png; sourceTree = "<group>"; };
+		F498A09C16CA59FB009FFFCA /* serialPrefsTemplate.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = serialPrefsTemplate.png; sourceTree = "<group>"; };
 		F498A09D16CA59FB009FFFCA /* syncPrefs.tif */ = {isa = PBXFileReference; lastKnownFileType = image.tiff; path = syncPrefs.tif; sourceTree = "<group>"; };
 		F498A09E16CA59FB009FFFCA /* updatePrefs.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = updatePrefs.png; sourceTree = "<group>"; };
 		F498A18616CFAD59009FFFCA /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo.png; sourceTree = "<group>"; };
 		F498A49B16E0CEFD009FFFCA /* DockErrors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; lineEnding = 0; path = DockErrors.h; sourceTree = "<group>"; };
 		F4A07E671B1222D800D0794A /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/Main.storyboard; sourceTree = "<group>"; };
+		A77A1C0127E1000000000005 /* AppleTalkPrefsViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppleTalkPrefsViewController.mm; path = Preferences/AppleTalkPrefsViewController.mm; sourceTree = "<group>"; };
+		A77A1C0127E1000000000007 /* AppleTalkPrefsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppleTalkPrefsViewController.h; path = Preferences/AppleTalkPrefsViewController.h; sourceTree = "<group>"; };
 		F4A07E691B12247800D0794A /* SerialPrefsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SerialPrefsViewController.h; path = Preferences/SerialPrefsViewController.h; sourceTree = "<group>"; };
 		F4A07E6A1B12247800D0794A /* SerialPrefsViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = SerialPrefsViewController.mm; path = Preferences/SerialPrefsViewController.mm; sourceTree = "<group>"; };
 		F4A22401161C7D8100CC47EF /* PkgPart.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PkgPart.h; sourceTree = "<group>"; };
@@ -564,8 +570,8 @@
 		F4D465A914D2B70F00FD52A1 /* NCUserInfo.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NCUserInfo.m; sourceTree = "<group>"; };
 		F4D47FB80AD2DAC0008C2669 /* SyncClientDescription.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = SyncClientDescription.plist; sourceTree = "<group>"; };
 		F4D851451E0993AC0021D442 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = en; path = en.lproj/MainWindow.storyboard; sourceTree = "<group>"; };
-		F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = DVTViewDebugArea_10_10.pdf; sourceTree = "<group>"; };
-		F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = DVTViewNavigators_10_10.pdf; sourceTree = "<group>"; };
+		F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = DVTViewDebugArea_10_10Template.pdf; sourceTree = "<group>"; };
+		F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = DVTViewNavigators_10_10Template.pdf; sourceTree = "<group>"; };
 		F4D8514B1E099F0A0021D442 /* SourceListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SourceListViewController.h; sourceTree = "<group>"; };
 		F4D8514C1E099F0A0021D442 /* SourceListViewController.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = SourceListViewController.mm; sourceTree = "<group>"; };
 		F4D8514F1E09A85F0021D442 /* InspectorViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = InspectorViewController.h; sourceTree = "<group>"; };
@@ -722,6 +728,8 @@
 				F4B27EED0FEEA86900EB6E7B /* NCXErrors.h */,
 				660F3E0C028177E0007CB514 /* AppDelegate.h */,
 				660F3E0D028177E0007CB514 /* AppDelegate.mm */,
+				A77A1C0127E1000000000003 /* NCAppleTalk.h */,
+				A77A1C0127E1000000000001 /* NCAppleTalk.mm */,
 				F41D35721653F3D400D4DEE1 /* NCDockProtocolController.h */,
 				F41D35731653F3D400D4DEE1 /* NCDockProtocolController.mm */,
 				F401F0231B206AF30043710A /* Logging.h */,
@@ -996,7 +1004,7 @@
 		F498A09616CA58A8009FFFCA /* Prefs Icons */ = {
 			isa = PBXGroup;
 			children = (
-				F498A09C16CA59FB009FFFCA /* serialPrefs.png */,
+				F498A09C16CA59FB009FFFCA /* serialPrefsTemplate.png */,
 				F4A3FE0D16EFC121006DAD9E /* securityPrefs.png */,
 				F498A09D16CA59FB009FFFCA /* syncPrefs.tif */,
 				F498A09E16CA59FB009FFFCA /* updatePrefs.png */,
@@ -1023,6 +1031,8 @@
 				F4D15C1E1E48D6B00065F3B5 /* NCPrefsViewController.m */,
 				F4A07E691B12247800D0794A /* SerialPrefsViewController.h */,
 				F4A07E6A1B12247800D0794A /* SerialPrefsViewController.mm */,
+				A77A1C0127E1000000000007 /* AppleTalkPrefsViewController.h */,
+				A77A1C0127E1000000000005 /* AppleTalkPrefsViewController.mm */,
 			);
 			name = Preferences;
 			sourceTree = "<group>";
@@ -1087,8 +1097,8 @@
 			isa = PBXGroup;
 			children = (
 				F498A18616CFAD59009FFFCA /* logo.png */,
-				F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf */,
-				F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10.pdf */,
+				F4D851471E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf */,
+				F4D851481E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf */,
 				F498A09616CA58A8009FFFCA /* Prefs Icons */,
 				F4FA65E3099BBF7700B62DDB /* OS Icons */,
 				F4055F691E1699DD004ABB55 /* source-app.png */,
@@ -1271,6 +1281,7 @@
 				F446FF230B14D64C002EF3B9 /* Copy Files */,
 				F4FA703309A2034600B62DDB /* Copy Files */,
 				F46117970A87B0EC006CEC0A /* CopyFiles */,
+				A77A1C0127E1000000000004 /* AppleTalk Helper */,
 			);
 			buildRules = (
 			);
@@ -1425,7 +1436,7 @@
 				F41612870A0A1D9900DE4E68 /* pfnd.stream in Resources */,
 				F41612880A0A1D9900DE4E68 /* todo.stream in Resources */,
 				F4AE325B0A486DC800E008C3 /* Credits.rtf in Resources */,
-				F4D8514A1E0994DC0021D442 /* DVTViewNavigators_10_10.pdf in Resources */,
+				F4D8514A1E0994DC0021D442 /* DVTViewNavigators_10_10Template.pdf in Resources */,
 				F41361050A924A7F00B1F970 /* gear.png in Resources */,
 				F42163FC0AD90D58009A9113 /* device.icns in Resources */,
 				F4A07E681B1222D800D0794A /* Main.storyboard in Resources */,
@@ -1438,7 +1449,7 @@
 				F4055F6B1E1699DD004ABB55 /* source-app.png in Resources */,
 				F4D935B41A8120FF0018D949 /* reqp.stream in Resources */,
 				F45C6943113898990025CE32 /* ConnectionHelp in Resources */,
-				F4D851491E0994DC0021D442 /* DVTViewDebugArea_10_10.pdf in Resources */,
+				F4D851491E0994DC0021D442 /* DVTViewDebugArea_10_10Template.pdf in Resources */,
 				F4B35033147159CB00954569 /* eMate.tiff in Resources */,
 				F4B35034147159CB00954569 /* MP100.tiff in Resources */,
 				F4B35035147159CB00954569 /* MP130.tiff in Resources */,
@@ -1462,7 +1473,7 @@
 				F41D388C165E6F9D00D4DEE1 /* cardStore.png in Resources */,
 				F41D388D165E6F9D00D4DEE1 /* internalStore.png in Resources */,
 				F46F29D7167B53C300EDC91D /* appslot.plist in Resources */,
-				F498A09F16CA59FB009FFFCA /* serialPrefs.png in Resources */,
+				F498A09F16CA59FB009FFFCA /* serialPrefsTemplate.png in Resources */,
 				F498A0A016CA59FB009FFFCA /* syncPrefs.tif in Resources */,
 				F498A0A116CA59FB009FFFCA /* updatePrefs.png in Resources */,
 				F498A18716CFAD59009FFFCA /* logo.png in Resources */,
@@ -1486,6 +1497,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A77A1C0127E1000000000004 /* AppleTalk Helper */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "AppleTalk Helper";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# The helper for docking over AppleTalk. Needs Rust; without it, NCX is built without AppleTalk.\nset -e\nOUT=\"$TARGET_BUILD_DIR/$EXECUTABLE_FOLDER_PATH/dock-appletalk\"\nexport PATH=\"$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\"\nif ! command -v cargo >/dev/null; then\n\techo \"warning: Rust is not installed, so NCX is built without AppleTalk. See https://rustup.rs\"\n\trm -f \"$OUT\"\n\texit 0\nfi\n# not Xcode's own settings, which would confuse cargo\n# build for every architecture that NCX is built for, and join them\nRUSTLIB=\"$(rustc --print sysroot)/lib/rustlib\"\nBUILT=()\nfor ARCH in $ARCHS; do\n\tcase $ARCH in\n\t\tarm64) TARGET=aarch64-apple-darwin ;;\n\t\t*) TARGET=$ARCH-apple-darwin ;;\n\tesac\n\tif [ ! -d \"$RUSTLIB/$TARGET/lib\" ]; then\n\t\techo \"warning: Rust can't build for $ARCH here, so NCX has no AppleTalk on those Macs. With Rust from https://rustup.rs: rustup target add $TARGET\"\n\t\tcontinue\n\tfi\n\tenv -i HOME=\"$HOME\" PATH=\"$PATH\" SDKROOT=\"$SDKROOT\" MACOSX_DEPLOYMENT_TARGET=10.12 RUSTFLAGS=\"--remap-path-prefix=$HOME=/home --remap-path-prefix=$SRCROOT=/ncx\" cargo build --release --locked --target $TARGET --manifest-path \"$SRCROOT/AppleTalk/Cargo.toml\" --target-dir \"$DERIVED_FILE_DIR/cargo\"\n\tBUILT+=(\"$DERIVED_FILE_DIR/cargo/$TARGET/release/dock-appletalk\")\ndone\nif [ ${#BUILT[@]} -eq 0 ]; then\n\trm -f \"$OUT\"\n\texit 0\nfi\nmkdir -p \"$(dirname \"$OUT\")\"\nlipo -create \"${BUILT[@]}\" -output \"$OUT\"\ncp \"$SRCROOT/AppleTalk/LICENSE\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/dock-appletalk-license.txt\"\ncodesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" --options runtime \"$OUT\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		F40C2A2A0D32A5E20046583E /* Sources */ = {
@@ -1562,6 +1591,7 @@
 				F401F0251B21AF3D0043710A /* DeviceViewController.mm in Sources */,
 				F4D8514E1E099F0A0021D442 /* SourceListViewController.mm in Sources */,
 				F4A927860945EC6400F746B2 /* AppDelegate.mm in Sources */,
+				A77A1C0127E1000000000002 /* NCAppleTalk.mm in Sources */,
 				F4F56FDC0AA5CDB300A57788 /* NCXPlugIn.mm in Sources */,
 				F4BC7E440B8884E800CBA178 /* NCXPassthruView.m in Sources */,
 				F47567040F7253CF00517710 /* PackageComponent.mm in Sources */,
@@ -1576,6 +1606,7 @@
 				F450C1AC13FE655500D35BA0 /* EthernetEndpoint.mm in Sources */,
 				F450C1AD13FE655800D35BA0 /* MNPSerialEndpoint.mm in Sources */,
 				F4A07E6E1B12247800D0794A /* SerialPrefsViewController.mm in Sources */,
+				A77A1C0127E1000000000006 /* AppleTalkPrefsViewController.mm in Sources */,
 				F450C1AE13FE656500D35BA0 /* Endpoint.mm in Sources */,
 				F450C1AF13FE656D00D35BA0 /* Cursor.mm in Sources */,
 				F450C1B113FE657300D35BA0 /* Session.mm in Sources */,
@@ -1781,7 +1812,7 @@
 		F40C2A320D32A5E20046583E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -1800,7 +1831,7 @@
 		F40C2A330D32A5E20046583E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(FRAMEWORK_SEARCH_PATHS)",
@@ -1818,7 +1849,7 @@
 		F4135DE90A90C4ED00B1F970 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -1837,7 +1868,7 @@
 		F4135DEA0A90C4ED00B1F970 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(FRAMEWORK_SEARCH_PATHS)",
@@ -1855,7 +1886,7 @@
 		F4135FA50A90CC7B00B1F970 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -1873,7 +1904,7 @@
 		F4135FA60A90CC7B00B1F970 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(FRAMEWORK_SEARCH_PATHS)",
@@ -1890,7 +1921,7 @@
 		F446FF1E0B14D5EB002EF3B9 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1904,7 +1935,7 @@
 		F446FF1F0B14D5EB002EF3B9 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -1940,7 +1971,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				ONLY_ACTIVE_ARCH = YES;
+				ONLY_ACTIVE_ARCH = NO;
 				SDKROOT = macosx;
 				STRIP_INSTALLED_PRODUCT = NO;
 				USER_HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/../Newton $(PROJECT_DIR)/../Newton/Frames";
@@ -1981,7 +2012,7 @@
 		F46116230A879D72006CEC0A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2000,7 +2031,7 @@
 		F46116240A879D72006CEC0A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(FRAMEWORK_SEARCH_PATHS)",
@@ -2019,7 +2050,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = NCX/NCX.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -2043,7 +2074,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = NCX/NCX.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -2064,7 +2095,7 @@
 		F4C21E570D042C2300A46B34 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -2085,7 +2116,7 @@
 		F4C21E580D042C2300A46B34 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -2105,7 +2136,7 @@
 		F4F56E440A9C4A6300A57788 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2131,7 +2162,7 @@
 		F4F56E450A9C4A6300A57788 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = x86_64;
+				ARCHS = "$(ARCHS_STANDARD)";
 				COMBINE_HIDPI_IMAGES = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(FRAMEWORK_SEARCH_PATHS)",

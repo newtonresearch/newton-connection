@@ -61,13 +61,17 @@
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="118" id="Spd-c2-SoD"/>
                                                 </constraints>
-                                                <buttonCell key="cell" type="roundTextured" title="Take Screenshot" bezelStyle="texturedRounded" alignment="center" enabled="NO" state="on" borderStyle="border" imageScaling="proportionallyDown" sound="click" inset="2" id="8Gw-tr-ElZ">
+                                                <buttonCell key="cell" type="push" title="Take Screenshot" bezelStyle="rounded" alignment="center" enabled="NO" state="on" borderStyle="border" imageScaling="proportionallyDown" sound="click" inset="2" id="8Gw-tr-ElZ">
                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                     <font key="font" metaFont="system"/>
+                                                    <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
                                                 </buttonCell>
                                                 <connections>
                                                     <action selector="sayCheese:" target="wol-Rw-sLp" id="2wP-PY-R7T"/>
                                                     <binding destination="wol-Rw-sLp" name="enabled" keyPath="self.canTakeTheShot" id="q7m-aS-KET"/>
+                                                    <binding destination="wol-Rw-sLp" name="title" keyPath="self.buttonTitle" id="bT1-tL-e0x"/>
                                                 </connections>
                                             </button>
                                         </subviews>
@@ -94,7 +98,7 @@
                                 <constraint firstItem="VB3-E1-HeE" firstAttribute="leading" secondItem="Jyu-Ze-OGE" secondAttribute="leading" constant="40" id="lBY-kz-HQ0"/>
                             </constraints>
                         </view>
-                        <color key="fillColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                        <color key="fillColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </box>
                     <connections>
                         <outlet property="screenImage" destination="cbV-Qy-Jn8" id="CV1-BS-nrC"/>

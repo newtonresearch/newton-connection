@@ -49,6 +49,7 @@
 - (void)			stopTickler;
 - (void)			suppressTimeout:(BOOL)inDoSuppress;
 - (void)			doEvent:(EventType)inCmd;
+- (void)			requeueEvent: (NCDockEvent *) inEvent;
 - (void)			doEvent:(EventType)inCmd data:(const void *)inData length:(unsigned int)inLength;
 
 - (NewtonErr)	sendEvent:(EventType)inCmd;

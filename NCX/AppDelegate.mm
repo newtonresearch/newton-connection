@@ -15,6 +15,7 @@
 #import "PreferenceKeys.h"
 #import "NCDocument.h"
 #import "NCDockProtocolController.h"
+#import "NCAppleTalk.h"
 #import "PlugInUtilities.h"
 #import "Utilities.h"
 
@@ -167,6 +168,10 @@ NSDateFormatter * gDateFormatter;
 	[NSValueTransformer setValueTransformer:[[NCCriticalValueTransformer alloc] init] forName:@"NCCriticalValueTransformer"];
 	[NSValueTransformer setValueTransformer:[[NCDateValueTransformer alloc] init] forName:@"NCDateValueTransformer"];
 	[NSValueTransformer setValueTransformer:[[NCArrayIsEmpty alloc] init] forName:@"NCArrayIsEmpty"];
+
+	// let Newtons dock over AppleTalk; afterwards, as this may ask for a password
+	if ([userDefaults boolForKey:kAppleTalkPref])
+		dispatch_async(dispatch_get_main_queue(), ^{ [NCAppleTalk.shared start]; });
 }
 
 
@@ -195,7 +200,7 @@ NSDateFormatter * gDateFormatter;
 
 - (void)applicationWillSleep {
 	if (gNCNub)
-		[gNCNub disconnect];
+		[gNCNub disconnectAndStopListening];
 }
 
 - (void)applicationWillWake {
@@ -253,6 +258,7 @@ NSDateFormatter * gDateFormatter;
 - (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)sender {
 
 	[self applicationWillSleep];
+	[NCAppleTalk.shared stop];
 
 	// need to wait for comms termination?
 	//		reply w/ NSTerminateLater then [NSApp replyToApplicationShouldTerminate:YES]

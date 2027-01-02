@@ -23,6 +23,7 @@
 
 // Serial
 #define kTCPIPPortPref			@"TCPIPPort"
+#define kAppleTalkPref			@"DockOverAppleTalk"
 #define kSerialPortPref			@"SerialPort"
 #define kSerialBaudPref			@"BaudRate"
 

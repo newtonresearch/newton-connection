@@ -240,7 +240,8 @@ CA
                 <tabViewController title="Preferences" selectedTabViewItemIndex="0" tabStyle="toolbar" id="nK3-lR-SVO" sceneMemberID="viewController">
                     <tabViewItems>
                         <tabViewItem label="General" identifier="" image="NSPreferencesGeneral" id="roZ-jM-8wA"/>
-                        <tabViewItem label="Serial" image="serialPrefs" id="f11-qM-7c2" userLabel="Serial"/>
+                        <tabViewItem label="Serial" image="serialPrefsTemplate" id="f11-qM-7c2" userLabel="Serial"/>
+                        <tabViewItem label="AppleTalk" image="NSNetwork" id="aTk-Tb-It1" userLabel="AppleTalk"/>
                         <tabViewItem label="Security" image="securityPrefs" id="qKQ-KI-faL" userLabel="Security"/>
                         <tabViewItem label="Update" identifier="" image="updatePrefs" id="LaX-vz-sLX"/>
                         <tabViewItem label="Advanced" image="NSAdvanced" id="PXs-pF-BEY" userLabel="Advanced"/>
@@ -257,6 +258,7 @@ CA
                         <outlet property="tabView" destination="zJY-7i-cw9" id="U4Q-mC-htK"/>
                         <segue destination="6ql-d5-V07" kind="relationship" relationship="tabItems" id="ppm-zd-VFG"/>
                         <segue destination="4OJ-GH-EDW" kind="relationship" relationship="tabItems" id="Uwq-iO-Kby"/>
+                        <segue destination="aTk-Vc-Pr1" kind="relationship" relationship="tabItems" id="aTk-Sg-Pr1"/>
                         <segue destination="PEk-9R-Yh0" kind="relationship" relationship="tabItems" id="ABf-Me-uAQ"/>
                         <segue destination="VBy-vq-NLn" kind="relationship" relationship="tabItems" id="pQJ-D0-Bbk"/>
                         <segue destination="6qF-w3-Li5" kind="relationship" relationship="tabItems" id="5T9-Mj-FO4"/>
@@ -640,12 +642,61 @@ CA
             </objects>
             <point key="canvasLocation" x="1277" y="51"/>
         </scene>
+        <!--AppleTalk Prefs-->
+        <scene sceneID="aTk-Sc-Pr1">
+            <objects>
+                <viewController title="AppleTalk Prefs" id="aTk-Vc-Pr1" userLabel="AppleTalk Prefs" customClass="AppleTalkPrefsViewController" sceneMemberID="viewController">
+                    <customView key="view" id="aTk-Vw-Pr1" userLabel="AppleTalk">
+                        <rect key="frame" x="0.0" y="0.0" width="450" height="164"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aTk-Cb-Pr1">
+                                <rect key="frame" x="18" y="128" width="414" height="18"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <buttonCell key="cell" type="check" title="Let Newtons dock over AppleTalk" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="aTk-Cb-Cl1">
+                                    <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="updateAppleTalk:" target="aTk-Vc-Pr1" id="aTk-Cb-Ac1"/>
+                                </connections>
+                            </button>
+                            <textField focusRingType="none" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aTk-St-Pr1">
+                                <rect key="frame" x="38" y="92" width="394" height="30"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <textFieldCell key="cell" controlSize="small" selectable="YES" alignment="left" title="Off." id="aTk-St-cr1">
+                                    <font key="font" metaFont="smallSystem"/>
+                                    <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <textField focusRingType="none" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aTk-Nt-Pr1">
+                                <rect key="frame" x="38" y="14" width="394" height="72"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                <textFieldCell key="cell" controlSize="small" selectable="YES" alignment="left" title="To connect, this Mac must be on the same Wi-Fi network as the Newton. Also connect it to that network by Ethernet for much faster transfers.&#10;&#10;macOS asks for an administrator’s password each time Newton Connection opens with this on." id="aTk-Nt-cr1">
+                                    <font key="font" metaFont="smallSystem"/>
+                                    <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                        </subviews>
+                    </customView>
+                    <connections>
+                        <outlet property="enableCheckbox" destination="aTk-Cb-Pr1" id="aTk-Cb-Ot1"/>
+                        <outlet property="statusField" destination="aTk-St-Pr1" id="aTk-St-Ot1"/>
+                    </connections>
+                </viewController>
+                <customObject id="aTk-Fr-Pr1" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1277" y="-150"/>
+        </scene>
     </scenes>
     <resources>
         <image name="NSAdvanced" width="32" height="32"/>
+        <image name="NSNetwork" width="32" height="32"/>
         <image name="NSPreferencesGeneral" width="32" height="32"/>
         <image name="securityPrefs" width="32" height="32"/>
-        <image name="serialPrefs" width="32" height="32"/>
+        <image name="serialPrefsTemplate" width="32" height="32"/>
         <image name="updatePrefs" width="32" height="32"/>
     </resources>
 </document>

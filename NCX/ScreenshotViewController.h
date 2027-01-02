@@ -38,9 +38,11 @@
 @interface NCScreenshotViewController : NCInfoController
 {
 	IBOutlet NCScreenshotView * screenImage;
+	BOOL isCaptureStopped;		// by the user, on the Newton
 }
 @property(nonatomic) NSString * instructions;
 @property(nonatomic) NSImage * icon;
+@property(nonatomic) NSString * buttonTitle;
 @property(nonatomic,assign) BOOL canTakeTheShot;
 
 - (IBAction) sayCheese: (id) sender;

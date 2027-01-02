@@ -24,8 +24,9 @@ extern void	RedirectStdioOutTranslator(FILE * inFRef);
 ----------------------------------------------------------------------------- */
 @implementation NCInspectorSplitViewController
 
-- (void)viewDidLoad {
-	[super viewDidLoad];
+- (void)viewDidAppear {
+	[super viewDidAppear];
+	// not in viewDidLoad: the view isn't in its window yet at that point
 
 	NCWindowController * wc = self.view.window.windowController;
 	wc.inspectorSplitController = self;
@@ -157,7 +158,7 @@ extern void	RedirectStdioOutTranslator(FILE * inFRef);
 		selectionInfo = @"Multiple selection";
 	}
 	if (selectionInfo) {
-		self.text = [[NSAttributedString alloc] initWithString:selectionInfo];
+		self.text = [[NSAttributedString alloc] initWithString:selectionInfo attributes:@{ NSForegroundColorAttributeName:NSColor.secondaryLabelColor }];
 		[self performSegueWithIdentifier:@"Status" sender:self];
 		return;
 	}

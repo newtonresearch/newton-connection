@@ -22,6 +22,7 @@
 	NSMutableArray * eventQueue;
 	dispatch_semaphore_t eventReady;
 	dispatch_queue_t accessQueue;
+	BOOL isObservingEndpoint;	// we observe the endpoint controller’s error exactly once
 }
 @end
 
@@ -73,9 +74,26 @@
 ------------------------------------------------------------------------------*/
 
 - (void)open {
+	// a session that ended without -close (the Newton disconnected) leaves our
+	// observer registered: remove it first, else -startListening resetting the
+	// error would post a nil event and end the new session as soon as it began
+	[self stopObservingEndpoint];
+	dispatch_sync(accessQueue, ^{
+		[eventQueue removeAllObjects];		// nothing from the last session is still wanted
+	});
+	eventUnderConstruction = [[NCDockEvent alloc] init];
 	eventReady = dispatch_semaphore_create(0);
 	[endpointController startListening];
 	[endpointController addObserver:self forKeyPath:@"error" options:NSKeyValueObservingOptionNew context:nil];
+	isObservingEndpoint = YES;
+}
+
+
+- (void)stopObservingEndpoint {
+	if (isObservingEndpoint) {
+		[endpointController removeObserver:self forKeyPath:@"error"];
+		isObservingEndpoint = NO;
+	}
 }
 
 
@@ -89,8 +107,8 @@
 	if (endpointController.isActive) {
 		[endpointController stop];
 		endpointController.error = kDockErrAccessDenied;
-		[endpointController removeObserver:self forKeyPath:@"error"];
 	}
+	[self stopObservingEndpoint];
 }
 
 

@@ -50,7 +50,8 @@
 @property(nonatomic,strong)	NCDevice * deviceObj;
 @property(nonatomic,readonly)	NSString * deviceId;
 @property(nonatomic,readonly)	NSArray * stores;
-@property(nonatomic,strong)	NSSet * libraryStores;
+@property(nonatomic,readonly)	NSArray * connectedStores;	// if none: all stores
+@property(nonatomic,readonly)	NSArray * libraryStores;		// stores that aren’t connected
 
 @property(nonatomic,assign)	Ref userFontRef;
 @property(nonatomic,strong)	NSFont * userFont;
@@ -82,6 +83,7 @@
 - (void)setDevice:(NSString *)inName info:(const NewtonInfo *)info;
 // add a store to the device
 - (NCStore *)addStore:(RefArg)inStoreRef;
+- (void)deleteStore:(NCStore *)inStore;
 //	find existing store on root device
 - (NCStore *)findStore:(RefArg)inStoreRef;
 - (NCStore *)defaultStore;
@@ -102,6 +104,7 @@
 
 // feedback
 - (void)disconnected;
+- (void)reconnected:(NCDockProtocolController *)inDock device:(NSString *)inName info:(const NewtonInfo *)info;
 
 // menus
 - (IBAction)synchronize:(id)sender;

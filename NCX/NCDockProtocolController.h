@@ -55,6 +55,7 @@ enum
 // create session and components; start listening on all channels
 - (void)connected;
 - (void)disconnect;
+- (void)disconnectAndStopListening;
 - (void)disconnected:(NSNotification *)inNotification;
 
 // Progress reporting
@@ -80,6 +81,7 @@ enum
 
 // Screenshot
 - (void)requestScreenshot;
+- (void)screenshotStopped;
 - (void)screenshotActivated:(NCDockEvent *)inEvent;
 - (void)takeScreenshot;
 - (void)screenshotReceived:(NCDockEvent *)inEvent;
@@ -128,6 +130,7 @@ extern NCDockProtocolController * gNCNub;
 #define kDockDidRequestKeyboardNotification @"DockDidRequestKeyboard"
 #define kDockDidConnectKeyboardNotification @"DockDidConnectKeyboard"
 #define kDockDidScreenshotNotification @"DockDidScreenshot"
+#define kDockDidStopScreenshotNotification @"DockDidStopScreenshot"
 #define kDockDidOperationNotification @"DockDidOperation"
 #define kDockDidCancelNotification @"DockDidCancel"
 #define kDockDidDisconnectNotification @"DockDidDisconnect"
