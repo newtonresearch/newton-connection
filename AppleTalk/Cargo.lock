@@ -1734,7 +1734,7 @@ dependencies = [
 [[package]]
 name = "tailtalk"
 version = "0.15.0"
-source = "git+https://github.com/codepoet80/TailTalk?rev=f5e77945c38d94256cd1e764a7f45f1891b9665e#f5e77945c38d94256cd1e764a7f45f1891b9665e"
+source = "git+https://github.com/codepoet80/TailTalk?rev=0afa5cf223e7cca7d172a135530e46fc28a40738#0afa5cf223e7cca7d172a135530e46fc28a40738"
 dependencies = [
  "anyhow",
  "byteorder",
@@ -1764,7 +1764,7 @@ dependencies = [
 [[package]]
 name = "tailtalk-core"
 version = "0.15.0"
-source = "git+https://github.com/codepoet80/TailTalk?rev=f5e77945c38d94256cd1e764a7f45f1891b9665e#f5e77945c38d94256cd1e764a7f45f1891b9665e"
+source = "git+https://github.com/codepoet80/TailTalk?rev=0afa5cf223e7cca7d172a135530e46fc28a40738#0afa5cf223e7cca7d172a135530e46fc28a40738"
 dependencies = [
  "tailtalk-packets",
 ]
@@ -1772,7 +1772,7 @@ dependencies = [
 [[package]]
 name = "tailtalk-packets"
 version = "0.15.0"
-source = "git+https://github.com/codepoet80/TailTalk?rev=f5e77945c38d94256cd1e764a7f45f1891b9665e#f5e77945c38d94256cd1e764a7f45f1891b9665e"
+source = "git+https://github.com/codepoet80/TailTalk?rev=0afa5cf223e7cca7d172a135530e46fc28a40738#0afa5cf223e7cca7d172a135530e46fc28a40738"
 dependencies = [
  "bitflags 2.13.4",
  "byteorder",
@@ -1784,7 +1784,7 @@ dependencies = [
 [[package]]
 name = "tailtalk-proto"
 version = "0.15.0"
-source = "git+https://github.com/codepoet80/TailTalk?rev=f5e77945c38d94256cd1e764a7f45f1891b9665e#f5e77945c38d94256cd1e764a7f45f1891b9665e"
+source = "git+https://github.com/codepoet80/TailTalk?rev=0afa5cf223e7cca7d172a135530e46fc28a40738#0afa5cf223e7cca7d172a135530e46fc28a40738"
 dependencies = [
  "bytes",
  "prost",
@@ -1808,7 +1808,7 @@ dependencies = [
 [[package]]
 name = "tashtalk"
 version = "0.3.0"
-source = "git+https://github.com/codepoet80/TailTalk?rev=f5e77945c38d94256cd1e764a7f45f1891b9665e#f5e77945c38d94256cd1e764a7f45f1891b9665e"
+source = "git+https://github.com/codepoet80/TailTalk?rev=0afa5cf223e7cca7d172a135530e46fc28a40738#0afa5cf223e7cca7d172a135530e46fc28a40738"
 dependencies = [
  "bytes",
  "futures",
